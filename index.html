@@ -1,1 +1,2152 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Más Revolucionarios — Biblioteca Privada de Ejecución | Por MASINNOVACIONES</title>
+  <meta name="description" content="Más Revolucionarios reúne cada semana los mejores marcos de los mejores expertos de distintas industrias para liderar tu vida completa: relaciones, salud, tiempo, habilidades y dinero." />
 
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: {
+              light: '#FAFAFA',
+              dark: '#0A0A0A',
+            },
+            surface: {
+              light: '#FFFFFF',
+              dark: '#141414',
+            },
+            ink: {
+              light: '#111111',
+              muted: '#6B6B6B',
+              soft: '#8A8A8A',
+            },
+            burgundy: {
+              DEFAULT: '#6E1423',
+              deep: '#5E0B15',
+              soft: '#F7EEF0',
+              dark: '#B83B4D',
+              darkSoft: '#261216',
+            },
+            hairline: {
+              light: '#E5E5E5',
+              dark: '#242424',
+            }
+          },
+          boxShadow: {
+            editorial: '0 1px 2px rgba(17,17,17,0.03), 0 12px 32px -12px rgba(17,17,17,0.06)',
+            editorialHover: '0 2px 4px rgba(17,17,17,0.04), 0 20px 44px -14px rgba(110,20,35,0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth theme transitions */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle reveal animation for scroll storytelling */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle dot grid backdrop for closing CTA */
+    .dot-backdrop {
+      background-image: radial-gradient(circle, rgba(17, 17, 17, 0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dark .dot-backdrop {
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    }
+
+    /* Accordion smooth open/close */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 0.28s ease;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Article drawer smooth open/close */
+    .article-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .article-card[data-expanded="true"] .article-drawer {
+      grid-template-rows: 1fr;
+    }
+    .article-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Custom scrollbar for horizontal pill lists on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Right-side scroll progress indicator tick */
+    .progress-tick {
+      transition: width 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-canvas-light dark:bg-canvas-dark text-ink-light dark:text-white transition-colors duration-300 overflow-x-hidden selection:bg-burgundy/15 selection:text-burgundy dark:selection:bg-burgundy-dark/30 dark:selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY FROSTED-GLASS NAVBAR (PATENSIFY STYLE)                         -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-canvas-light/85 dark:bg-canvas-dark/85 backdrop-blur-md border-b border-hairline-light/80 dark:border-hairline-dark/80 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left Brand Mark -->
+      <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-full bg-ink-light dark:bg-white text-white dark:text-ink-light flex items-center justify-center font-extrabold text-xs tracking-tight transition-transform duration-200 group-hover:scale-105">
+          MR
+        </span>
+        <span class="font-bold text-xs sm:text-sm tracking-[0.14em] uppercase text-ink-light dark:text-white">
+          Más Revolucionarios
+        </span>
+      </a>
+
+      <!-- Center Anchor Navigation (Desktop) -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink-muted dark:text-neutral-400">
+        <a href="#como-funciona" class="hover:text-ink-light dark:hover:text-white transition-colors">Cómo funciona</a>
+        <a href="#pilares" class="hover:text-ink-light dark:hover:text-white transition-colors">5 Pilares</a>
+        <a href="#archivo" class="hover:text-ink-light dark:hover:text-white transition-colors">Archivo</a>
+        <a href="#proximas" class="hover:text-ink-light dark:hover:text-white transition-colors">Próximas entregas</a>
+        <a href="#preguntas" class="hover:text-ink-light dark:hover:text-white transition-colors">Preguntas</a>
+      </nav>
+
+      <!-- Right Actions: Theme Toggle + CTA Pill + Mobile Menu -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Light/Dark Mode Toggle -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Cambiar modo claro u oscuro"
+          class="w-9 h-9 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex items-center justify-center text-ink-light dark:text-neutral-200 hover:border-burgundy dark:hover:border-burgundy-dark transition-colors"
+        >
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+        </button>
+
+        <!-- Primary Nav Pill CTA -->
+        <button
+          type="button"
+          data-open-checkout
+          class="hidden sm:inline-flex items-center justify-center rounded-full bg-ink-light dark:bg-white text-white dark:text-ink-light px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-burgundy dark:hover:bg-burgundy-dark dark:hover:text-white transition-all duration-200 shadow-sm"
+        >
+          Entrar por $19 USD
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          class="lg:hidden w-9 h-9 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex items-center justify-center text-ink-light dark:text-white"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-5 py-5 space-y-3">
+      <a href="#como-funciona" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">Cómo funciona</a>
+      <a href="#pilares" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">5 Pilares</a>
+      <a href="#archivo" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">Archivo disponible</a>
+      <a href="#proximas" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">Próximas entregas</a>
+      <a href="#preguntas" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">Preguntas frecuentes</a>
+      <div class="pt-2">
+        <button
+          type="button"
+          data-open-checkout
+          class="w-full rounded-full bg-burgundy dark:bg-burgundy-dark text-white py-3 text-sm font-semibold"
+        >
+          Entrar por $19 USD
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- FIXED RIGHT-SIDE VERTICAL SCROLL PROGRESS TICKS (PATENSIFY SIGNATURE) -->
+  <!-- ===================================================================== -->
+  <aside aria-label="Progreso de lectura" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3">
+    <a href="#inicio" data-tick="inicio" title="Inicio" class="progress-tick block h-[2px] w-5 bg-ink-light dark:bg-white rounded-full"></a>
+    <a href="#como-funciona" data-tick="como-funciona" title="01 — El desgaste" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#liderazgo" data-tick="liderazgo" title="02 — Enfoque y liderazgo" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#pilares" data-tick="pilares" title="03 — 5 Pilares" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#archivo" data-tick="archivo" title="04 — Archivo disponible" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#proximas" data-tick="proximas" title="05 — Próximas entregas" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#acceso" data-tick="acceso" title="06 — Acceso" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#preguntas" data-tick="preguntas" title="Preguntas" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+  </aside>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- HERO SECTION                                                        -->
+    <!-- =================================================================== -->
+    <section id="inicio" data-section="inicio" class="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-2 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-3.5 py-1.5 mb-7 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-burgundy dark:bg-burgundy-dark"></span>
+          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink-muted dark:text-neutral-400">
+            Por MASINNOVACIONES · Biblioteca privada de ejecución
+          </span>
+        </div>
+
+        <!-- Patensify Two-Tone Headline -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] leading-[1.08]">
+          <span class="block text-ink-soft dark:text-neutral-500">
+            Un reel de sesenta segundos te inspira.
+          </span>
+          <span class="block text-ink-light dark:text-white mt-1.5">
+            Un sistema real te devuelve el <span class="font-serif italic font-normal text-[1.08em] text-burgundy dark:text-burgundy-dark">control.</span>
+          </span>
+        </h1>
+
+        <!-- 20-Second Value Proposition -->
+        <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed text-ink-muted dark:text-neutral-400">
+          Guardas decenas de consejos al día, pero cuando necesitas liderar tu vida, tu energía, tus vínculos o tus metas, te quedas en blanco. <strong class="font-semibold text-ink-light dark:text-white">Más Revolucionarios</strong> reúne cada semana los mejores marcos de los mejores expertos de distintas industrias para que los comprendas y los apliques hoy mismo.
+        </p>
+
+        <!-- Primary CTA -->
+        <div class="mt-9 flex flex-col items-center">
+          <button
+            type="button"
+            data-open-checkout
+            class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-burgundy hover:bg-burgundy-deep dark:bg-white dark:hover:bg-burgundy-dark text-white dark:text-ink-light dark:hover:text-white px-7 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial hover:shadow-editorialHover"
+          >
+            <span>Entrar a Más Revolucionarios — $19 USD</span>
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+          <p class="mt-3.5 text-xs sm:text-[13px] text-ink-soft dark:text-neutral-500">
+            Acceso inmediato a todo el archivo publicado y a las próximas entregas · Precio actual $19 USD <span class="underline decoration-burgundy/40 underline-offset-2">(próximamente $29 USD)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- HERO VISUAL CENTERPIECE: Interactive Dot-Matrix "+1,000" + Floating Editorial Pills -->
+      <div class="max-w-5xl mx-auto mt-14 sm:mt-16 relative">
+        <div class="relative rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-4 sm:p-8 shadow-editorial overflow-hidden">
+          <!-- Subtle top status strip -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-3 border-b border-hairline-light/70 dark:border-hairline-dark/70 text-[11px] font-mono text-ink-soft dark:text-neutral-500">
+            <span>SISTEMAS VALIDADOS EN EL MUNDO REAL</span>
+            <span class="inline-flex items-center gap-1.5 text-burgundy dark:text-burgundy-dark">
+              <span class="w-1.5 h-1.5 rounded-full bg-burgundy dark:bg-burgundy-dark animate-pulse"></span>
+              Mueve el cursor o toca la matriz
+            </span>
+          </div>
+
+          <!-- Responsive Dot-Matrix Canvas Container -->
+          <div id="dotMatrixWrap" class="relative w-full h-44 sm:h-60 md:h-72 select-none touch-pan-y">
+            <canvas id="dotMatrixCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <!-- 3 Clean Floating Editorial Pill Cards -->
+          <div class="mt-5 pt-5 border-t border-hairline-light/70 dark:border-hairline-dark/70 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="flex items-center gap-3 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/70 px-4 py-3">
+              <span class="w-8 h-8 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18" />
+                </svg>
+              </span>
+              <div class="text-left">
+                <p class="text-xs sm:text-sm font-semibold text-ink-light dark:text-white">+1,000 clientes en +15 países</p>
+                <p class="text-[11px] text-ink-soft dark:text-neutral-500">Comunidad de +1.5M en MASINNOVACIONES</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/70 px-4 py-3">
+              <span class="w-8 h-8 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+                </svg>
+              </span>
+              <div class="text-left">
+                <p class="text-xs sm:text-sm font-semibold text-ink-light dark:text-white">5 pilares de liderazgo y vida</p>
+                <p class="text-[11px] text-ink-soft dark:text-neutral-500">Relaciones, salud, tiempo, habilidades y dinero</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/70 px-4 py-3">
+              <span class="w-8 h-8 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <div class="text-left">
+                <p class="text-xs sm:text-sm font-semibold text-ink-light dark:text-white">Lectura de 15 min aplicable hoy</p>
+                <p class="text-[11px] text-ink-soft dark:text-neutral-500">Profundidad práctica sin videos eternos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle scroll cue -->
+        <div class="mt-8 flex justify-center">
+          <a href="#como-funciona" aria-label="Bajar a la siguiente sección" class="w-8 h-8 rounded-full border border-hairline-light dark:border-hairline-dark flex items-center justify-center text-ink-soft hover:text-ink-light dark:hover:text-white transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01 — EL DESGASTE DIARIO                                     -->
+    <!-- =================================================================== -->
+    <section id="como-funciona" data-section="como-funciona" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+      <div class="max-w-5xl mx-auto">
+        <!-- Patensify Asymmetric Section Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
+              01 — El desgaste diario
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
+              Consumir consejos sueltos te dispersa, te bloquea y te estanca.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
+              Primero te emocionas con una idea sobre salud o hábitos. Cinco minutos después ves otra que te jala hacia otro lado. Terminas saturada de información y sin claridad sobre qué mover primero.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Stage: Side-by-Side Comparison UI Card -->
+        <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-8 shadow-editorial">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <!-- Left Card: Lo que haces hoy en redes -->
+            <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/60 p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500">
+                    Lo que haces hoy en redes
+                  </span>
+                  <span class="text-xs px-2.5 py-1 rounded-full bg-neutral-200/70 dark:bg-neutral-800 text-ink-muted dark:text-neutral-400 font-medium">
+                    Ruido y dispersión
+                  </span>
+                </div>
+
+                <ul class="space-y-4">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-neutral-200/80 dark:bg-neutral-800 text-ink-soft flex items-center justify-center shrink-0 text-xs">✕</span>
+                    <span class="text-sm sm:text-[15px] text-ink-muted dark:text-neutral-400 line-through decoration-neutral-400/70">
+                      Piezas sueltas de 60 segundos que contradicen la idea anterior.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-neutral-200/80 dark:bg-neutral-800 text-ink-soft flex items-center justify-center shrink-0 text-xs">✕</span>
+                    <span class="text-sm sm:text-[15px] text-ink-muted dark:text-neutral-400 line-through decoration-neutral-400/70">
+                      Te quedas en la superficie: entiendes el qué, pero nunca el cómo completo.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-neutral-200/80 dark:bg-neutral-800 text-ink-soft flex items-center justify-center shrink-0 text-xs">✕</span>
+                    <span class="text-sm sm:text-[15px] text-ink-muted dark:text-neutral-400 line-through decoration-neutral-400/70">
+                      Te encierras en una sola receta rígida que nubla tu estrategia.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-neutral-200/80 dark:bg-neutral-800 text-ink-soft flex items-center justify-center shrink-0 text-xs">✕</span>
+                    <span class="text-sm sm:text-[15px] text-ink-muted dark:text-neutral-400 line-through decoration-neutral-400/70">
+                      Guardas 30 posts cada semana y terminas sin aplicar ninguno.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-7 pt-4 border-t border-hairline-light dark:border-hairline-dark flex items-center justify-between text-xs text-ink-soft dark:text-neutral-500">
+                <span>Resultado habitual</span>
+                <span class="font-medium text-ink-muted dark:text-neutral-400">Estrés y estancamiento</span>
+              </div>
+            </div>
+
+            <!-- Right Card: Cómo operas dentro de MR -->
+            <div class="rounded-2xl border-2 border-burgundy/25 dark:border-burgundy-dark/40 bg-surface-light dark:bg-[#191416] p-6 sm:p-7 flex flex-col justify-between shadow-editorial">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-burgundy dark:text-burgundy-dark font-medium">
+                    Cómo operas dentro de MR
+                  </span>
+                  <span class="text-xs px-2.5 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark font-semibold">
+                    Claridad ejecutable
+                  </span>
+                </div>
+
+                <ul class="space-y-4">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-burgundy text-white dark:bg-burgundy-dark flex items-center justify-center shrink-0 text-[11px]">✓</span>
+                    <span class="text-sm sm:text-[15px] text-ink-light dark:text-neutral-100 font-medium">
+                      Profundidad real que nunca cabe en un reel ni en un carrusel.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-burgundy text-white dark:bg-burgundy-dark flex items-center justify-center shrink-0 text-[11px]">✓</span>
+                    <span class="text-sm sm:text-[15px] text-ink-light dark:text-neutral-100 font-medium">
+                      Amplitud de múltiples industrias reunida en un solo lugar cada semana.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-burgundy text-white dark:bg-burgundy-dark flex items-center justify-center shrink-0 text-[11px]">✓</span>
+                    <span class="text-sm sm:text-[15px] text-ink-light dark:text-neutral-100 font-medium">
+                      Marcos de 15 minutos sencillos, rápidos y prácticos para usar el mismo día.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-burgundy text-white dark:bg-burgundy-dark flex items-center justify-center shrink-0 text-[11px]">✓</span>
+                    <span class="text-sm sm:text-[15px] text-ink-light dark:text-neutral-100 font-medium">
+                      Tiempo destilado, enfoque y serenidad para liderar tu vida completa.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-7 pt-4 border-t border-burgundy/15 dark:border-burgundy-dark/25 flex items-center justify-between text-xs">
+                <span class="text-ink-soft dark:text-neutral-400">Resultado real</span>
+                <span class="font-semibold text-burgundy dark:text-burgundy-dark">Control y avance constante</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-5 text-xs font-mono text-ink-soft dark:text-neutral-500 text-center sm:text-left">
+            El problema no eres tú. El problema es intentar construir una vida plena consumiendo fragmentos de un minuto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02 — ENFOQUE GENERALISTA Y LIDERAZGO                        -->
+    <!-- =================================================================== -->
+    <section id="liderazgo" data-section="liderazgo" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+      <div class="max-w-5xl mx-auto">
+        <!-- Asymmetric Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
+              02 — Enfoque generalista y liderazgo
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
+              Lo mejor de cada mundo para construir tu visión de vida.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
+              De nada sirve ganar dinero o ser productiva si vives agotada, con mala salud o rodeada de vínculos que te drenan. Aquí unimos liderazgo personal, salud integral, relaciones y estrategia en un mismo lugar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Stage: Interactive Hub Bento Card -->
+        <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-9 shadow-editorial">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Left 2 Discipline Nodes -->
+            <div class="lg:col-span-4 space-y-4">
+              <button
+                type="button"
+                data-hub-node="0"
+                class="hub-node w-full text-left rounded-2xl border border-burgundy/40 dark:border-burgundy-dark/60 bg-burgundy-soft/50 dark:bg-burgundy-darkSoft/50 p-4 transition-all duration-200 hover:border-burgundy"
+              >
+                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy dark:text-burgundy-dark">Disciplina 01</span>
+                <h3 class="mt-1 text-sm sm:text-base font-bold text-ink-light dark:text-white">Comportamiento humano y calma</h3>
+                <p class="mt-1 text-xs text-ink-muted dark:text-neutral-400">Entender tus patrones mentales para decidir sin reactividad.</p>
+              </button>
+
+              <button
+                type="button"
+                data-hub-node="1"
+                class="hub-node w-full text-left rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/60 p-4 transition-all duration-200 hover:border-burgundy/50"
+              >
+                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500">Disciplina 02</span>
+                <h3 class="mt-1 text-sm sm:text-base font-bold text-ink-light dark:text-white">Salud y energía sostenible</h3>
+                <p class="mt-1 text-xs text-ink-muted dark:text-neutral-400">Cuidar tu cuerpo y tu descanso para rendir sin agotarte.</p>
+              </button>
+            </div>
+
+            <!-- Center Hub Node -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center py-4">
+              <div class="relative w-full rounded-3xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark p-6 text-center shadow-sm">
+                <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-burgundy text-white dark:bg-burgundy-dark font-serif italic text-xl mb-3 shadow-sm">
+                  MR
+                </span>
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-burgundy dark:text-burgundy-dark">
+                  Eje central
+                </p>
+                <h3 class="mt-1 text-lg sm:text-xl font-extrabold tracking-tight text-ink-light dark:text-white">
+                  TU LIDERAZGO PERSONAL
+                </h3>
+                <p id="hubDynamicNote" class="mt-3 text-xs sm:text-[13px] leading-relaxed text-ink-muted dark:text-neutral-400 min-h-[60px] transition-opacity duration-200">
+                  Cuando comprendes cómo opera tu mente bajo presión, dejas de reaccionar en piloto automático y recuperas el timón de cada día.
+                </p>
+                <div class="mt-4 flex items-center justify-center gap-1.5">
+                  <span class="hub-dot w-4 h-1.5 rounded-full bg-burgundy dark:bg-burgundy-dark transition-all"></span>
+                  <span class="hub-dot w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-700 transition-all"></span>
+                  <span class="hub-dot w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-700 transition-all"></span>
+                  <span class="hub-dot w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-700 transition-all"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 2 Discipline Nodes -->
+            <div class="lg:col-span-4 space-y-4">
+              <button
+                type="button"
+                data-hub-node="2"
+                class="hub-node w-full text-left rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/60 p-4 transition-all duration-200 hover:border-burgundy/50"
+              >
+                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500">Disciplina 03</span>
+                <h3 class="mt-1 text-sm sm:text-base font-bold text-ink-light dark:text-white">Dinámicas sociales y límites</h3>
+                <p class="mt-1 text-xs text-ink-muted dark:text-neutral-400">Comunicar tu valor con serenidad y rodearte de personas que suman.</p>
+              </button>
+
+              <button
+                type="button"
+                data-hub-node="3"
+                class="hub-node w-full text-left rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/60 p-4 transition-all duration-200 hover:border-burgundy/50"
+              >
+                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500">Disciplina 04</span>
+                <h3 class="mt-1 text-sm sm:text-base font-bold text-ink-light dark:text-white">Estrategia financiera y proyectos</h3>
+                <p class="mt-1 text-xs text-ink-muted dark:text-neutral-400">Construir apalancamiento real para sostener tu libertad.</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Verified Proof Strip -->
+          <div class="mt-8 pt-6 border-t border-hairline-light dark:border-hairline-dark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3">
+              <span class="mt-0.5 sm:mt-0 w-7 h-7 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </span>
+              <p class="text-xs sm:text-sm text-ink-muted dark:text-neutral-300 leading-relaxed">
+                <strong class="font-semibold text-ink-light dark:text-white">Respaldado por sistemas validados con más de 1,000 clientes en más de 15 países durante los últimos años.</strong> Cada entrega tiene la profundidad práctica de una guía independiente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03 — LOS 5 PILARES DE CONTROL                               -->
+    <!-- =================================================================== -->
+    <section id="pilares" data-section="pilares" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+      <div class="max-w-5xl mx-auto">
+        <!-- Asymmetric Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
+              03 — Los 5 pilares de control
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
+              Cinco pilares para liderar tu vida completa.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
+              Todo lo que recibes cada semana está diseñado para que dejes de improvisar y tomes el mando real de tu mundo interno, tus relaciones y tus resultados externos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Stage: Interactive Pillar Selector -->
+        <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-8 shadow-editorial">
+          <!-- Pillar Selector Pills -->
+          <div id="pillarTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" role="tablist" aria-label="Los 5 pilares de Más Revolucionarios">
+            <!-- Rendered by JS for clean state management -->
+          </div>
+
+          <!-- Active Pillar Showcase Panel -->
+          <div id="pillarActivePanel" class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/70 p-6 sm:p-8 transition-all duration-300">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Scannable Overview Grid of All 5 Pillars -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="pillarSummaryGrid">
+            <!-- Populated by JS so all 5 are always readable at a glance -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04 — EL ARCHIVO DISPONIBLE HOY                              -->
+    <!-- =================================================================== -->
+    <section id="archivo" data-section="archivo" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+      <div class="max-w-5xl mx-auto">
+        <!-- Asymmetric Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
+              04 — El archivo disponible hoy
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
+              Lo que ya está publicado y listo para leer hoy.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
+              No entras a esperar promesas. En el momento en que te unes tienes acceso inmediato a estas entregas completas, listas para leer en quince minutos y aplicar esta misma semana.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="reveal flex flex-wrap items-center gap-2 mb-8" id="archiveFilters" role="group" aria-label="Filtrar entregas por categoría">
+          <!-- Buttons rendered by JS -->
+        </div>
+
+        <!-- 6 Editorial Article Cards -->
+        <div id="archiveGrid" class="reveal grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 05 — PRÓXIMAS ENTREGAS (BIBLIOTECA VIVA)                    -->
+    <!-- =================================================================== -->
+    <section id="proximas" data-section="proximas" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+      <div class="max-w-5xl mx-auto">
+        <!-- Asymmetric Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
+              05 — Próximas entregas
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
+              Una biblioteca viva que crece cada semana.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
+              Al entrar hoy aseguras tu acceso a todo el archivo actual y a las próximas entregas que se sumarán al catálogo sin pagar de más.
+            </p>
+          </div>
+        </div>
+
+        <!-- Editorial Roadmap Timeline -->
+        <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-9 shadow-editorial">
+          <div class="divide-y divide-hairline-light dark:divide-hairline-dark">
+            <!-- Item 1 -->
+            <div class="py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <span class="mt-1 font-mono text-xs text-burgundy dark:text-burgundy-dark shrink-0">01</span>
+                <div>
+                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
+                    Relaciones y Límites
+                  </span>
+                  <h3 class="text-base sm:text-lg font-bold text-ink-light dark:text-white">
+                    El arte de poner límites claros sin culpa y sin romper relaciones importantes
+                  </h3>
+                  <p class="mt-1 text-sm text-ink-muted dark:text-neutral-400">
+                    Cómo proteger tu paz y comunicar tu estándar con firmeza y serenidad.
+                  </p>
+                </div>
+              </div>
+              <span class="self-start sm:self-center shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-hairline-light dark:border-hairline-dark text-ink-soft dark:text-neutral-400">
+                Próximamente
+              </span>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <span class="mt-1 font-mono text-xs text-burgundy dark:text-burgundy-dark shrink-0">02</span>
+                <div>
+                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
+                    Salud y Energía
+                  </span>
+                  <h3 class="text-base sm:text-lg font-bold text-ink-light dark:text-white">
+                    El sistema de energía sostenible para rendir bien sin vivir al borde del agotamiento
+                  </h3>
+                  <p class="mt-1 text-sm text-ink-muted dark:text-neutral-400">
+                    Principios prácticos de descanso, claridad física y regulación diaria.
+                  </p>
+                </div>
+              </div>
+              <span class="self-start sm:self-center shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-hairline-light dark:border-hairline-dark text-ink-soft dark:text-neutral-400">
+                Próximamente
+              </span>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <span class="mt-1 font-mono text-xs text-burgundy dark:text-burgundy-dark shrink-0">03</span>
+                <div>
+                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
+                    Liderazgo Personal
+                  </span>
+                  <h3 class="text-base sm:text-lg font-bold text-ink-light dark:text-white">
+                    Cómo tomar decisiones difíciles bajo incertidumbre sin quedarte paralizada
+                  </h3>
+                  <p class="mt-1 text-sm text-ink-muted dark:text-neutral-400">
+                    Filtros prácticos para actuar con seguridad cuando nadie más te da permiso.
+                  </p>
+                </div>
+              </div>
+              <span class="self-start sm:self-center shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-hairline-light dark:border-hairline-dark text-ink-soft dark:text-neutral-400">
+                Próximamente
+              </span>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <span class="mt-1 font-mono text-xs text-burgundy dark:text-burgundy-dark shrink-0">04</span>
+                <div>
+                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
+                    Habilidades y Comunicación
+                  </span>
+                  <h3 class="text-base sm:text-lg font-bold text-ink-light dark:text-white">
+                    Presencia y autoridad serena para que tus ideas sean escuchadas en cualquier mesa
+                  </h3>
+                  <p class="mt-1 text-sm text-ink-muted dark:text-neutral-400">
+                    Dinámicas prácticas para negociar, liderar y proyectar valor real.
+                  </p>
+                </div>
+              </div>
+              <span class="self-start sm:self-center shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-hairline-light dark:border-hairline-dark text-ink-soft dark:text-neutral-400">
+                Próximamente
+              </span>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="py-5 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <span class="mt-1 font-mono text-xs text-burgundy dark:text-burgundy-dark shrink-0">05</span>
+                <div>
+                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
+                    Dinero y Libertad
+                  </span>
+                  <h3 class="text-base sm:text-lg font-bold text-ink-light dark:text-white">
+                    Arquitectura de ofertas y activos digitales que trabajan mientras recuperas tu tiempo
+                  </h3>
+                  <p class="mt-1 text-sm text-ink-muted dark:text-neutral-400">
+                    Cómo convertir conocimiento y talento en libertad financiera real.
+                  </p>
+                </div>
+              </div>
+              <span class="self-start sm:self-center shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] px-3 py-1 rounded-full border border-hairline-light dark:border-hairline-dark text-ink-soft dark:text-neutral-400">
+                Próximamente
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 06 — ACCESO Y COMPARATIVA (PATENSIFY PRICING TABLE STYLE)   -->
+    <!-- =================================================================== -->
+    <section id="acceso" data-section="acceso" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+      <div class="max-w-5xl mx-auto">
+        <!-- Asymmetric Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
+              06 — Acceso y comparativa
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
+              Entra hoy antes del cambio de precio.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
+              Basta con aplicar un solo marco de trabajo para mejorar tu salud, destrabar una relación clave, recuperar horas de tu semana o impulsar tus ingresos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Patensify Minimalist Comparison Table -->
+        <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden shadow-editorial">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[540px]">
+              <thead>
+                <tr class="border-b border-hairline-light dark:border-hairline-dark">
+                  <th class="py-5 px-6 sm:px-8 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500 font-medium w-1/2">
+                    Qué obtienes en tu día a día
+                  </th>
+                  <th class="py-5 px-4 sm:px-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500 font-medium text-center w-1/4">
+                    Solo redes sociales
+                  </th>
+                  <th class="py-5 px-4 sm:px-6 font-mono text-[11px] uppercase tracking-[0.12em] text-burgundy dark:text-burgundy-dark font-semibold text-center w-1/4 bg-burgundy-soft/35 dark:bg-burgundy-darkSoft/35">
+                    Más Revolucionarios · $19 USD
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline-light/80 dark:divide-hairline-dark/80 text-sm">
+                <tr>
+                  <td class="py-4 px-6 sm:px-8 font-medium text-ink-light dark:text-neutral-100">
+                    Profundidad aplicable en 15 minutos
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-ink-soft dark:text-neutral-500">—</td>
+                  <td class="py-4 px-4 sm:px-6 text-center bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 font-semibold text-burgundy dark:text-burgundy-dark">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 sm:px-8 font-medium text-ink-light dark:text-neutral-100">
+                    Acceso inmediato a las 6 entregas ya publicadas
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-ink-soft dark:text-neutral-500">—</td>
+                  <td class="py-4 px-4 sm:px-6 text-center bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 font-semibold text-burgundy dark:text-burgundy-dark">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 sm:px-8 font-medium text-ink-light dark:text-neutral-100">
+                    Nuevas entregas semanales y próximas guías incluidas
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-ink-soft dark:text-neutral-500">Solo fragmentos</td>
+                  <td class="py-4 px-4 sm:px-6 text-center bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 font-semibold text-burgundy dark:text-burgundy-dark">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 sm:px-8 font-medium text-ink-light dark:text-neutral-100">
+                    Cobertura de los 5 pilares (Relaciones, Liderazgo, Salud, Tiempo, Habilidades y Dinero)
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-ink-soft dark:text-neutral-500">Disperso</td>
+                  <td class="py-4 px-4 sm:px-6 text-center bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 font-semibold text-burgundy dark:text-burgundy-dark">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 sm:px-8 font-medium text-ink-light dark:text-neutral-100">
+                    Enfoque de múltiples industrias sin fórmulas rígidas
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-ink-soft dark:text-neutral-500">—</td>
+                  <td class="py-4 px-4 sm:px-6 text-center bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 font-semibold text-burgundy dark:text-burgundy-dark">✓</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 sm:px-8 font-medium text-ink-light dark:text-neutral-100">
+                    Respaldado por MASINNOVACIONES (+1,000 clientes en +15 países)
+                  </td>
+                  <td class="py-4 px-4 sm:px-6 text-center text-ink-soft dark:text-neutral-500">Contenido abierto</td>
+                  <td class="py-4 px-4 sm:px-6 text-center bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 font-semibold text-burgundy dark:text-burgundy-dark">✓ Archivo privado</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pricing Callout Card Integrated Below Table -->
+          <div class="p-7 sm:p-10 bg-canvas-light dark:bg-canvas-dark/70 border-t border-hairline-light dark:border-hairline-dark text-center">
+            <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-4">
+              Tarifa actual de biblioteca viva
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink-light dark:text-white">
+              Acceso Completo a Más Revolucionarios
+            </h3>
+            <div class="mt-4 flex items-baseline justify-center gap-3">
+              <span class="text-4xl sm:text-5xl font-extrabold tracking-tight text-ink-light dark:text-white">$19 USD</span>
+              <span class="text-sm sm:text-base text-ink-soft dark:text-neutral-500 line-through">$29 USD</span>
+            </div>
+            <p class="mt-2 text-xs sm:text-sm text-ink-muted dark:text-neutral-400">
+              Próximamente $29 USD conforme el catálogo siga creciendo · Acceso inmediato a todo lo publicado hoy
+            </p>
+            <div class="mt-7">
+              <button
+                type="button"
+                data-open-checkout
+                class="inline-flex items-center justify-center gap-2.5 rounded-full bg-burgundy hover:bg-burgundy-deep dark:bg-white dark:hover:bg-burgundy-dark text-white dark:text-ink-light dark:hover:text-white px-8 py-4 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial hover:shadow-editorialHover"
+              >
+                <span>Entrar ahora a Más Revolucionarios ($19 USD)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FINAL CLOSING CTA BLOCK (PATENSIFY CENTERED CARD)                   -->
+    <!-- =================================================================== -->
+    <section class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal relative rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-8 sm:p-14 text-center shadow-editorial overflow-hidden dot-backdrop">
+          <div class="relative z-10 max-w-2xl mx-auto">
+            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-burgundy dark:text-burgundy-dark block mb-4">
+              La decisión de hoy
+            </span>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] leading-[1.1] text-ink-light dark:text-white">
+              Tú eliges cómo liderar tus próximos <span class="font-serif italic font-normal text-burgundy dark:text-burgundy-dark">meses.</span>
+            </h2>
+            <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
+              Puedes seguir guardando reels de sesenta segundos y sintiendo que el control de tu vida se te escapa entre las manos. O puedes entrar hoy a Más Revolucionarios y tener los mejores marcos de los mejores expertos en un solo lugar.
+            </p>
+            <div class="mt-8">
+              <button
+                type="button"
+                data-open-checkout
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-ink-light dark:bg-white text-white dark:text-ink-light hover:bg-burgundy dark:hover:bg-burgundy-dark dark:hover:text-white px-8 py-4 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial"
+              >
+                Quiero entrar por $19 USD
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- FAQ ACCORDION (PATENSIFY CLEAN BORDER-BOTTOM ACCORDION)             -->
+    <!-- =================================================================== -->
+    <section id="preguntas" data-section="preguntas" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-2">
+              Dudas claras
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-ink-light dark:text-white">
+              Preguntas frecuentes
+            </h2>
+          </div>
+          <p class="text-sm text-ink-muted dark:text-neutral-400">
+            Respuestas directas antes de entrar.
+          </p>
+        </div>
+
+        <div id="faqList" class="reveal divide-y divide-hairline-light dark:divide-hairline-dark border-t border-b border-hairline-light dark:border-hairline-dark">
+          <!-- FAQ 1 -->
+          <div class="faq-item" data-open="true">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
+                ¿Qué es exactamente Más Revolucionarios?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
+                  Es una biblioteca privada de marcos de trabajo prácticos respaldada por MASINNOVACIONES. Cada semana analizamos lo mejor de los mejores expertos en liderazgo personal, relaciones, salud integral, tiempo, habilidades y dinero, y lo destilamos en entregas claras de quince minutos listas para comprender y aplicar hoy mismo.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
+                ¿Es un curso largo con horas de video?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
+                  No. Sabemos que tu agenda ya está ocupada y que los cursos eternos terminan abandonados en la tercera clase. Cada entrega está escrita con profundidad directa para que la leas en quince minutos, asimiles el marco completo y lo pongas en práctica esa misma semana.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
+                ¿Necesito tener un negocio para sacarle provecho?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
+                  Para nada. Aunque compartimos marcos claros de dinero, proyectos y apalancamiento, el corazón de Más Revolucionarios está en ayudarte a liderar tu vida completa: relaciones sanas, límites firmes, salud física y mental, control de tu tiempo y decisiones con cabeza fría.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
+                ¿Qué recibo exactamente hoy al entrar por $19 USD?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
+                  Recibes acceso inmediato a las 6 entregas completas que ya forman parte del archivo —incluyendo NADA QUE PROBAR y la guía sobre los 3 niveles para construir riqueza real— junto con todas las nuevas entregas semanales que se sumen a la biblioteca.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
+                ¿Por qué el acceso subirá a $29 USD?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
+                  Porque esta biblioteca crece cada semana con nuevas guías de alto valor práctico que bien podrían venderse por separado. Quienes se suman en esta etapa aseguran la tarifa actual de $19 USD antes del ajuste a $29 USD para nuevos miembros.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
+                ¿Cómo accedo al contenido después de realizar mi pago?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
+                  Al completar tu pago recibes confirmación inmediata en tu correo con el enlace directo a tu acceso privado de Más Revolucionarios, listo para leer cómodamente desde tu teléfono, tablet o computadora.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Patensify-Inspired Reading Time Pill -->
+        <div class="mt-14 flex flex-col items-center gap-2 text-center">
+          <div class="inline-flex items-center gap-2.5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-4 py-2.5 shadow-sm">
+            <span class="w-6 h-6 rounded-full bg-burgundy text-white dark:bg-burgundy-dark flex items-center justify-center font-bold text-[10px]">MR</span>
+            <p class="text-xs sm:text-sm text-ink-muted dark:text-neutral-300">
+              Qué bueno verte por aquí. Llevas <span id="timeOnPage" class="font-mono font-semibold text-ink-light dark:text-white">0:15</span> explorando Más Revolucionarios.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL 3-COLUMN FOOTER + GIANT WATERMARK WORDMARK                    -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairline-light dark:border-hairline-dark pt-16 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14">
+        <!-- Column 1: Brand Tagline -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-full bg-ink-light dark:bg-white text-white dark:text-ink-light flex items-center justify-center font-extrabold text-xs">
+              MR
+            </span>
+            <span class="font-bold text-sm tracking-[0.14em] uppercase text-ink-light dark:text-white">
+              Más Revolucionarios
+            </span>
+          </div>
+          <p class="text-sm leading-relaxed text-ink-muted dark:text-neutral-400 max-w-xs">
+            Un reel de sesenta segundos te inspira. Un sistema real te devuelve el control de tu vida completa.
+          </p>
+        </div>
+
+        <!-- Column 2: Sections -->
+        <div class="md:col-span-4">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft dark:text-neutral-500 mb-4">
+            Explorar
+          </p>
+          <ul class="space-y-2.5 text-sm text-ink-muted dark:text-neutral-400">
+            <li><a href="#como-funciona" class="hover:text-ink-light dark:hover:text-white transition-colors">Cómo funciona</a></li>
+            <li><a href="#pilares" class="hover:text-ink-light dark:hover:text-white transition-colors">Los 5 pilares</a></li>
+            <li><a href="#archivo" class="hover:text-ink-light dark:hover:text-white transition-colors">Archivo disponible hoy</a></li>
+            <li><a href="#proximas" class="hover:text-ink-light dark:hover:text-white transition-colors">Próximas entregas</a></li>
+            <li><a href="#preguntas" class="hover:text-ink-light dark:hover:text-white transition-colors">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: MASINNOVACIONES Links -->
+        <div class="md:col-span-3">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft dark:text-neutral-500 mb-4">
+            MASINNOVACIONES
+          </p>
+          <ul class="space-y-2.5 text-sm text-ink-muted dark:text-neutral-400">
+            <li>
+              <a href="https://instagram.com/masinnovaciones" target="_blank" rel="noopener noreferrer" class="hover:text-ink-light dark:hover:text-white transition-colors">
+                Instagram (@masinnovaciones)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.threads.net/@masinnovaciones" target="_blank" rel="noopener noreferrer" class="hover:text-ink-light dark:hover:text-white transition-colors">
+                Threads
+              </a>
+            </li>
+            <li>
+              <a href="https://revolucionario.substack.com" target="_blank" rel="noopener noreferrer" class="hover:text-ink-light dark:hover:text-white transition-colors">
+                Archivo editorial
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright Strip -->
+      <div class="pt-6 border-t border-hairline-light/80 dark:border-hairline-dark/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-soft dark:text-neutral-500">
+        <p>© 2026 Más Revolucionarios · Un proyecto de MASINNOVACIONES</p>
+        <p>Hecho para quienes eligen liderar su vida con claridad.</p>
+      </div>
+    </div>
+
+    <!-- Patensify Signature Full-Width Subtle Watermark Wordmark -->
+    <div class="mt-10 sm:mt-14 select-none pointer-events-none text-center overflow-hidden" aria-hidden="true">
+      <p class="font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[9.5vw] whitespace-nowrap text-ink-light/[0.045] dark:text-white/[0.05]">
+        MÁS REVOLUCIONARIOS
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLEEK CHECKOUT CONFIRMATION MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="checkoutModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutModalTitle"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-md rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 shadow-2xl">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Cerrar ventana"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full border border-hairline-light dark:border-hairline-dark flex items-center justify-center text-ink-muted hover:text-ink-light dark:hover:text-white transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="inline-block font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-3">
+        Acceso inmediato · $19 USD
+      </span>
+
+      <h3 id="checkoutModalTitle" class="text-2xl font-bold tracking-tight text-ink-light dark:text-white">
+        Entra a Más Revolucionarios
+      </h3>
+      <p class="mt-2 text-sm text-ink-muted dark:text-neutral-400">
+        Desbloqueas hoy mismo el archivo completo y aseguras el precio actual antes de la subida a $29 USD.
+      </p>
+
+      <ul class="mt-5 space-y-2.5 text-sm text-ink-light dark:text-neutral-200 border-t border-b border-hairline-light dark:border-hairline-dark py-4">
+        <li class="flex items-center gap-2.5">
+          <span class="text-burgundy dark:text-burgundy-dark font-bold">✓</span>
+          <span>6 entregas completas listas para leer hoy</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="text-burgundy dark:text-burgundy-dark font-bold">✓</span>
+          <span>Incluye NADA QUE PROBAR y los 3 niveles de riqueza</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="text-burgundy dark:text-burgundy-dark font-bold">✓</span>
+          <span>Nuevas entregas semanales sobre los 5 pilares</span>
+        </li>
+      </ul>
+
+      <div id="checkoutNotice" class="hidden mt-4 rounded-xl border border-burgundy/25 bg-burgundy-soft/60 dark:bg-burgundy-darkSoft/60 px-3.5 py-2.5 text-xs text-burgundy dark:text-rose-200"></div>
+
+      <div class="mt-6 flex flex-col gap-2.5">
+        <button
+          id="confirmCheckoutBtn"
+          type="button"
+          class="w-full rounded-full bg-burgundy hover:bg-burgundy-deep dark:bg-white dark:hover:bg-burgundy-dark text-white dark:text-ink-light dark:hover:text-white py-3.5 text-sm font-semibold transition-all duration-200"
+        >
+          Continuar al pago seguro ($19 USD)
+        </button>
+        <button
+          id="cancelModalBtn"
+          type="button"
+          class="w-full rounded-full py-2.5 text-xs font-medium text-ink-soft hover:text-ink-light dark:hover:text-white transition-colors"
+        >
+          Seguir explorando la página
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /**
+       * =====================================================================
+       * CONFIGURACIÓN RÁPIDA DE CHECKOUT (PEGA AQUÍ TU ENLACE DE PAYHIP)
+       * =====================================================================
+       * Reemplaza el valor de CHECKOUT_URL por tu enlace real de Payhip,
+       * Whop o Substack Checkout. Ejemplo: "https://payhip.com/b/tu-codigo"
+       */
+      const CHECKOUT_URL = "https://payhip.com/tu-enlace-mas-revolucionarios";
+
+      /* =====================================================================
+       * 1. LIGHT / DARK THEME TOGGLE (LIGHT MODE BY DEFAULT)
+       * ===================================================================== */
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+
+      function applyTheme(mode) {
+        if (mode === "dark") {
+          htmlEl.classList.add("dark");
+        } else {
+          htmlEl.classList.remove("dark");
+        }
+        try {
+          localStorage.setItem("mr_theme", mode);
+        } catch (err) {
+          // Ignore storage restrictions in sandboxed environments
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem("mr_theme");
+        applyTheme(savedTheme === "dark" ? "dark" : "light");
+      } catch (err) {
+        applyTheme("light");
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          const isDark = htmlEl.classList.contains("dark");
+          applyTheme(isDark ? "light" : "dark");
+        });
+      }
+
+      /* =====================================================================
+       * 2. MOBILE MENU TOGGLE
+       * ===================================================================== */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", function () {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileMenu.classList.add("hidden");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      /* =====================================================================
+       * 3. HERO INTERACTIVE DOT-MATRIX CANVAS ("+1,000")
+       * ===================================================================== */
+      function initDotMatrix() {
+        const canvas = document.getElementById("dotMatrixCanvas");
+        const wrap = document.getElementById("dotMatrixWrap");
+        if (!canvas || !wrap) return;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        // 7-row pixel bitmap glyphs for "+1,000"
+        const glyphs = {
+          "+": [
+            "00000",
+            "00100",
+            "00100",
+            "11111",
+            "00100",
+            "00100",
+            "00000"
+          ],
+          "1": [
+            "0110",
+            "1010",
+            "0010",
+            "0010",
+            "0010",
+            "0010",
+            "1111"
+          ],
+          ",": [
+            "00",
+            "00",
+            "00",
+            "00",
+            "00",
+            "01",
+            "10"
+          ],
+          "0": [
+            "01110",
+            "10001",
+            "10011",
+            "10101",
+            "11001",
+            "10001",
+            "01110"
+          ]
+        };
+
+        const text = "+1,000";
+        const rows = 7;
+        const gapCols = 2;
+
+        // Build character matrix
+        const charMatrix = Array.from({ length: rows }, () => []);
+        for (let i = 0; i < text.length; i++) {
+          const g = glyphs[text[i]];
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < g[r].length; c++) {
+              charMatrix[r].push(g[r][c] === "1" ? 1 : 0);
+            }
+            if (i < text.length - 1) {
+              for (let k = 0; k < gapCols; k++) charMatrix[r].push(0);
+            }
+          }
+        }
+
+        const charCols = charMatrix[0].length;
+        const padX = 5;
+        const padY = 2;
+        const totalCols = charCols + padX * 2;
+        const totalRows = rows + padY * 2;
+
+        // Precompute dot metadata with warm editorial accent highlights
+        const dots = [];
+        const accentPalette = ["#6E1423", "#A43448", "#C87D87", "#3A3A3A"];
+        for (let r = 0; r < totalRows; r++) {
+          for (let c = 0; c < totalCols; c++) {
+            const mr = r - padY;
+            const mc = c - padX;
+            const isChar =
+              mr >= 0 &&
+              mr < rows &&
+              mc >= 0 &&
+              mc < charCols &&
+              charMatrix[mr][mc] === 1;
+
+            // Deterministic pseudo-random seed for subtle living accents
+            const seed = (r * 37 + c * 17) % 100;
+            const isAccent = isChar && seed < 24;
+            dots.push({
+              r,
+              c,
+              isChar,
+              isAccent,
+              accentColor: accentPalette[seed % accentPalette.length],
+              phase: (r * 0.5 + c * 0.25) % (Math.PI * 2),
+              scale: 1
+            });
+          }
+        }
+
+        let width = 0;
+        let height = 0;
+        const pointer = { x: -9999, y: -9999, active: false };
+
+        function resizeCanvas() {
+          const rect = wrap.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(rect.width, 280);
+          height = Math.max(rect.height, 160);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function updatePointer(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = clientX - rect.left;
+          pointer.y = clientY - rect.top;
+          pointer.active = true;
+        }
+
+        canvas.addEventListener("mousemove", function (e) {
+          updatePointer(e.clientX, e.clientY);
+        });
+        canvas.addEventListener("mouseleave", function () {
+          pointer.active = false;
+        });
+        canvas.addEventListener("touchstart", function (e) {
+          if (e.touches && e.touches[0]) {
+            updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        canvas.addEventListener("touchmove", function (e) {
+          if (e.touches && e.touches[0]) {
+            updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        canvas.addEventListener("touchend", function () {
+          pointer.active = false;
+        });
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        function render(time) {
+          const t = time * 0.0016;
+          const isDark = htmlEl.classList.contains("dark");
+          ctx.clearRect(0, 0, width, height);
+
+          const cellW = width / (totalCols + 1);
+          const cellH = height / (totalRows + 1);
+          const step = Math.min(cellW, cellH);
+          const gridW = step * (totalCols - 1);
+          const gridH = step * (totalRows - 1);
+          const startX = (width - gridW) / 2;
+          const startY = (height - gridH) / 2;
+
+          const baseRadius = Math.max(1.8, Math.min(step * 0.28, 4.6));
+          const influenceRadius = Math.max(70, step * 5.2);
+
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i];
+            const x = startX + d.c * step;
+            const y = startY + d.r * step;
+
+            let boost = 0;
+            if (pointer.active) {
+              const dx = x - pointer.x;
+              const dy = y - pointer.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < influenceRadius) {
+                const factor = 1 - dist / influenceRadius;
+                boost = factor * factor;
+              }
+            }
+
+            const pulse = d.isChar ? Math.sin(t + d.phase) * 0.12 : 0;
+            const radius = d.isChar
+              ? baseRadius * (1.18 + pulse + boost * 0.85)
+              : baseRadius * (0.52 + boost * 0.65);
+
+            ctx.beginPath();
+            ctx.arc(x, y, Math.max(1, radius), 0, Math.PI * 2);
+
+            if (d.isChar) {
+              if (boost > 0.25) {
+                ctx.fillStyle = isDark ? "#D9576B" : "#6E1423";
+              } else if (d.isAccent) {
+                ctx.fillStyle = isDark ? "#B83B4D" : d.accentColor;
+              } else {
+                ctx.fillStyle = isDark ? "rgba(255,255,255,0.88)" : "rgba(17,17,17,0.84)";
+              }
+            } else {
+              if (boost > 0.2) {
+                ctx.fillStyle = isDark
+                  ? "rgba(184, 59, 77, 0.45)"
+                  : "rgba(110, 20, 35, 0.25)";
+              } else {
+                ctx.fillStyle = isDark
+                  ? "rgba(255,255,255,0.08)"
+                  : "rgba(17,17,17,0.075)";
+              }
+            }
+
+            ctx.fill();
+          }
+
+          window.requestAnimationFrame(render);
+        }
+
+        window.requestAnimationFrame(render);
+      }
+
+      /* =====================================================================
+       * 4. SECTION 02 INTERACTIVE HUB NODES
+       * ===================================================================== */
+      const hubNotes = [
+        "Cuando comprendes cómo opera tu mente bajo presión, dejas de reaccionar en piloto automático y recuperas el timón de cada día.",
+        "Tu cuerpo y tu descanso sostienen todo lo demás. Sin salud real ni energía sostenible, cualquier meta se vuelve una carga pesada.",
+        "Las personas correctas multiplican tu paz y tus oportunidades. Poner límites con serenidad cambia por completo tu entorno diario.",
+        "Construir ingresos con apalancamiento te da libertad real para elegir cómo vives, con quién trabajas y en qué inviertes tus horas."
+      ];
+
+      const hubNodes = document.querySelectorAll(".hub-node");
+      const hubDots = document.querySelectorAll(".hub-dot");
+      const hubDynamicNote = document.getElementById("hubDynamicNote");
+
+      function selectHubNode(index) {
+        hubNodes.forEach(function (node, i) {
+          if (i === index) {
+            node.classList.add("border-burgundy/40", "dark:border-burgundy-dark/60", "bg-burgundy-soft/50", "dark:bg-burgundy-darkSoft/50");
+            node.classList.remove("border-hairline-light", "dark:border-hairline-dark", "bg-canvas-light", "dark:bg-canvas-dark/60");
+          } else {
+            node.classList.remove("border-burgundy/40", "dark:border-burgundy-dark/60", "bg-burgundy-soft/50", "dark:bg-burgundy-darkSoft/50");
+            node.classList.add("border-hairline-light", "dark:border-hairline-dark", "bg-canvas-light", "dark:bg-canvas-dark/60");
+          }
+        });
+        hubDots.forEach(function (dot, i) {
+          if (i === index) {
+            dot.classList.add("w-4", "bg-burgundy", "dark:bg-burgundy-dark");
+            dot.classList.remove("w-1.5", "bg-neutral-300", "dark:bg-neutral-700");
+          } else {
+            dot.classList.remove("w-4", "bg-burgundy", "dark:bg-burgundy-dark");
+            dot.classList.add("w-1.5", "bg-neutral-300", "dark:bg-neutral-700");
+          }
+        });
+        if (hubDynamicNote) {
+          hubDynamicNote.textContent = hubNotes[index];
+        }
+      }
+
+      hubNodes.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectHubNode(Number(btn.getAttribute("data-hub-node")));
+        });
+      });
+
+      /* =====================================================================
+       * 5. SECTION 03 INTERACTIVE 5 PILLARS SELECTOR + SCANNABLE GRID
+       * ===================================================================== */
+      const pillarsData = [
+        {
+          id: "relaciones",
+          num: "01",
+          title: "Relaciones y Liderazgo",
+          short: "Límites, empatía y vínculos sanos",
+          leaveBehind: "Dejas de cargar vínculos que te restan energía o de ceder terreno por miedo al conflicto.",
+          install: "Comprendes y aplicas dinámicas sociales reales para comunicarte con seguridad, poner límites sanos, liderar con empatía y rodearte de personas que suman.",
+          tag: "Vínculos y liderazgo"
+        },
+        {
+          id: "decisiones",
+          num: "02",
+          title: "Decisiones, Salud y Mentalidad",
+          short: "Energía física, calma y cabeza fría",
+          leaveBehind: "Dejas de vivir en piloto automático, descuidando tu salud física y mental o reaccionando desde el estrés.",
+          install: "Adquieres sistemas claros de los mejores expertos para cuidar tu energía completa, mantener la calma bajo presión y elegir con cabeza fría.",
+          tag: "Salud y claridad"
+        },
+        {
+          id: "tiempo",
+          num: "03",
+          title: "Tiempo y Enfoque",
+          short: "Paz mental y horas protegidas",
+          leaveBehind: "Dejas de vivir acelerada apagando urgencias ajenas mientras el día se te escapa.",
+          install: "Instalas estructuras simples para cortar la dispersión, proteger tu paz y dedicar tus horas a las personas y proyectos que de verdad importan.",
+          tag: "Control de agenda"
+        },
+        {
+          id: "habilidades",
+          num: "04",
+          title: "Habilidades de Alto Valor",
+          short: "Comunicación, persuasión y constancia",
+          leaveBehind: "Dejas de sentirte estancada frente a un entorno que cambia rápido.",
+          install: "Desarrollas capacidades humanas y prácticas que abren puertas, desde expresar tus ideas con claridad y persuadir con honestidad hasta sostener tu ejecución con constancia.",
+          tag: "Ventaja práctica"
+        },
+        {
+          id: "dinero",
+          num: "05",
+          title: "Dinero y Libertad",
+          short: "Apalancamiento e inteligencia financiera",
+          leaveBehind: "Dejas de vivir con angustia financiera o de sacrificar tu salud y tus vínculos por ingresos topados.",
+          install: "Aprendes a construir apalancamiento real, crear proyectos con propósito y manejar tus recursos con inteligencia para sostener tu libertad.",
+          tag: "Soberanía financiera"
+        }
+      ];
+
+      const pillarTabsEl = document.getElementById("pillarTabs");
+      const pillarPanelEl = document.getElementById("pillarActivePanel");
+      const pillarSummaryGrid = document.getElementById("pillarSummaryGrid");
+      let activePillarIdx = 0;
+
+      function renderPillars() {
+        if (!pillarTabsEl || !pillarPanelEl || !pillarSummaryGrid) return;
+
+        // Render horizontal tabs
+        pillarTabsEl.innerHTML = pillarsData
+          .map(function (p, idx) {
+            const isActive = idx === activePillarIdx;
+            const classes = isActive
+              ? "bg-burgundy text-white dark:bg-white dark:text-ink-light border-burgundy dark:border-white shadow-sm"
+              : "bg-canvas-light dark:bg-canvas-dark text-ink-muted dark:text-neutral-400 border-hairline-light dark:border-hairline-dark hover:border-burgundy/40 hover:text-ink-light dark:hover:text-white";
+            return `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${isActive}"
+                data-pillar-idx="${idx}"
+                class="pillar-tab-btn shrink-0 rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 ${classes}"
+              >
+                <span class="font-mono text-[10px] opacity-75 mr-1.5">${p.num}</span>${p.title}
+              </button>
+            `;
+          })
+          .join("");
+
+        // Render active showcase panel
+        const active = pillarsData[activePillarIdx];
+        pillarPanelEl.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-3">
+                Pilar ${active.num} · ${active.tag}
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink-light dark:text-white">
+                ${active.title}
+              </h3>
+              <p class="mt-2 font-serif italic text-lg text-ink-muted dark:text-neutral-400">
+                ${active.short}
+              </p>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-4">
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500 mb-2">
+                  Qué sueltas
+                </p>
+                <p class="text-sm leading-relaxed text-ink-muted dark:text-neutral-400">
+                  ${active.leaveBehind}
+                </p>
+              </div>
+              <div class="rounded-xl border border-burgundy/25 dark:border-burgundy-dark/40 bg-surface-light dark:bg-surface-dark p-4">
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy dark:text-burgundy-dark mb-2">
+                  Qué construyes
+                </p>
+                <p class="text-sm leading-relaxed text-ink-light dark:text-neutral-100 font-medium">
+                  ${active.install}
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Render scannable 5-pillar summary cards
+        pillarSummaryGrid.innerHTML = pillarsData
+          .map(function (p, idx) {
+            const isActive = idx === activePillarIdx;
+            const ringClass = isActive
+              ? "border-burgundy/45 dark:border-burgundy-dark/60 bg-burgundy-soft/35 dark:bg-burgundy-darkSoft/35"
+              : "border-hairline-light dark:border-hairline-dark bg-canvas-light/70 dark:bg-canvas-dark/50 hover:border-burgundy/30";
+            return `
+              <button
+                type="button"
+                data-pillar-idx="${idx}"
+                class="pillar-tab-btn text-left rounded-2xl border p-4 transition-all duration-200 ${ringClass}"
+              >
+                <span class="font-mono text-[10px] text-burgundy dark:text-burgundy-dark block mb-1">${p.num}</span>
+                <p class="text-xs sm:text-sm font-bold text-ink-light dark:text-white leading-snug">${p.title}</p>
+                <p class="mt-1.5 text-[11px] leading-relaxed text-ink-muted dark:text-neutral-400">${p.short}</p>
+              </button>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll(".pillar-tab-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activePillarIdx = Number(btn.getAttribute("data-pillar-idx"));
+            renderPillars();
+          });
+        });
+      }
+
+      renderPillars();
+
+      /* =====================================================================
+       * 6. SECTION 04 ARCHIVE: 6 REAL ARTICLES + FILTERS + EXPAND PREVIEW
+       * ===================================================================== */
+      const archiveCategories = [
+        "Todos",
+        "Relaciones y Liderazgo",
+        "Dinero",
+        "Decisiones",
+        "Salud y Calma",
+        "Visión de vida"
+      ];
+
+      const articlesData = [
+        {
+          id: "art-1",
+          categoryLabel: "Dinero",
+          filterTags: ["Dinero"],
+          badge: "Disponible hoy · Nov 2026",
+          title: "Por qué trabajar más horas ya no mueve tus ingresos (y los 3 niveles para construir riqueza real)",
+          subtitle: "Cómo funciona realmente el dinero cuando dejas de vender tus horas, sin trucos virales, sin capital millonario y sin renunciar mañana a tu fuente actual.",
+          takeaways: [
+            "Cómo distinguir entre ingresos lineales y verdadero apalancamiento.",
+            "Los 3 niveles prácticos para escalar tus ingresos sin quemar tu agenda.",
+            "Pasos concretos para empezar esta misma semana desde tu situación actual."
+          ],
+          svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 38h32M12 38V26m12 12V18m12 20V10" stroke-linecap="round"/><circle cx="12" cy="22" r="2.2"/><circle cx="24" cy="14" r="2.2"/><circle cx="36" cy="7" r="2.2"/></svg>`
+        },
+        {
+          id: "art-2",
+          categoryLabel: "Relaciones y Liderazgo",
+          filterTags: ["Relaciones y Liderazgo"],
+          badge: "Estreno reciente",
+          title: "NADA QUE PROBAR",
+          subtitle: "Cómo dejar de perder oportunidades por miedo a críticas que todavía no existen y aprender a sostener tu valor aunque nadie lo aplauda.",
+          takeaways: [
+            "Cómo romper la necesidad de aprobación externa antes de actuar.",
+            "Herramientas reales para sostener tu postura en conversaciones difíciles.",
+            "Un marco práctico para recuperar tu seguridad sin caer en rigidez."
+          ],
+          svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="5"/><path d="M24 6v4m0 28v4M6 24h4m28 0h4" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: "art-3",
+          categoryLabel: "Decisiones y Liderazgo",
+          filterTags: ["Decisiones", "Relaciones y Liderazgo"],
+          badge: "Disponible hoy",
+          title: "Cómo dejar de perder oportunidades sin que nadie te haya dicho que no",
+          subtitle: "Las decisiones que tomamos anticipando el rechazo pueden costarnos más que el propio rechazo.",
+          takeaways: [
+            "Cómo detectar el autorechazo anticipado en tu carrera y en tus vínculos.",
+            "Un filtro de cinco minutos para evaluar riesgos reales frente a miedos imaginados.",
+            "Guía práctica para pedir, proponer y avanzar con tranquilidad."
+          ],
+          svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 36h8v-6h8v-6h8v-6h6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14l8 8m0-8l-8 8" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: "art-4",
+          categoryLabel: "Visión de vida",
+          filterTags: ["Visión de vida", "Decisiones"],
+          badge: "Disponible hoy",
+          title: "Cómo desperdiciar años sin darte cuenta",
+          subtitle: "Intentar no quedar mal parece una decisión pequeña hasta que empiezas a sumar todo lo que dejaste de hacer.",
+          takeaways: [
+            "Cómo identificar las pequeñas concesiones diarias que frenan tu avance.",
+            "El costo real de postergar tus planes por buscar quedar bien con todos.",
+            "Pasos claros para recuperar tu dirección desde esta misma semana."
+          ],
+          svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 10h20M14 38h20M17 10c0 8 7 10 7 14s-7 6-7 14M31 10c0 8-7 10-7 14s7 6 7 14" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        },
+        {
+          id: "art-5",
+          categoryLabel: "Liderazgo personal",
+          filterTags: ["Visión de vida", "Relaciones y Liderazgo"],
+          badge: "Disponible hoy",
+          title: "Quieres una vida diferente, pero sigues protegiendo las condiciones que producen la que ya tienes",
+          subtitle: "Una forma más útil de entender el cambio, la incertidumbre y cuándo realmente vale la pena seguir avanzando.",
+          takeaways: [
+            "Por qué tus hábitos actuales defienden el resultado que deseas transformar.",
+            "Cómo navegar la incertidumbre sin volver a los mismos patrones de siempre.",
+            "Un mapa práctico para rediseñar tu entorno y sostener una nueva etapa."
+          ],
+          svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 38V10m16 28V10M16 32h16M16 24h16M16 16h16" stroke-linecap="round"/><circle cx="24" cy="8" r="2.2"/></svg>`
+        },
+        {
+          id: "art-6",
+          categoryLabel: "Salud y Calma",
+          filterTags: ["Salud y Calma"],
+          badge: "Disponible hoy",
+          title: "Cómo dejar de arruinar tu día por problemas que duran diez segundos",
+          subtitle: "La mayoría de las molestias desaparecen rápido. Somos nosotros quienes aprendemos a mantenerlas vivas.",
+          takeaways: [
+            "Cómo cortar el bucle mental que convierte un mal momento en un día perdido.",
+            "Técnicas sencillas de regulación para proteger tu energía y tu paz mental.",
+            "Un protocolo rápido para volver al enfoque en menos de dos minutos."
+          ],
+          svg: `<svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 26c4-6 8-6 12 0s8 6 12 0 6-6 8-2" stroke-linecap="round"/><path d="M24 10v6m-6-3l2 4m10-4l-2 4" stroke-linecap="round"/></svg>`
+        }
+      ];
+
+      const archiveFiltersEl = document.getElementById("archiveFilters");
+      const archiveGridEl = document.getElementById("archiveGrid");
+      let activeArchiveCategory = "Todos";
+      const expandedArticles = new Set();
+
+      /**
+       * Renders the interactive category filter pills for Section 04
+       */
+      function renderArchiveFilters() {
+        if (!archiveFiltersEl) return;
+
+        archiveFiltersEl.innerHTML = archiveCategories
+          .map(function (cat) {
+            const isActive = cat === activeArchiveCategory;
+            const classes = isActive
+              ? "bg-ink-light text-white dark:bg-white dark:text-ink-light border-ink-light dark:border-white"
+              : "bg-surface-light dark:bg-surface-dark text-ink-muted dark:text-neutral-400 border-hairline-light dark:border-hairline-dark hover:border-burgundy/50 hover:text-ink-light dark:hover:text-white";
+            return `
+              <button
+                type="button"
+                data-filter-cat="${cat}"
+                class="archive-filter-btn rounded-full border px-3.5 py-1.5 text-xs sm:text-[13px] font-medium transition-all duration-200 ${classes}"
+              >
+                ${cat}
+              </button>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll(".archive-filter-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeArchiveCategory = btn.getAttribute("data-filter-cat") || "Todos";
+            renderArchiveFilters();
+            renderArchiveGrid();
+          });
+        });
+      }
+
+      /**
+       * Renders the filtered article cards with expandable takeaway drawers
+       */
+      function renderArchiveGrid() {
+        if (!archiveGridEl) return;
+
+        const filtered =
+          activeArchiveCategory === "Todos"
+            ? articlesData
+            : articlesData.filter(function (item) {
+                return item.filterTags.includes(activeArchiveCategory);
+              });
+
+        archiveGridEl.innerHTML = filtered
+          .map(function (art) {
+            const isExpanded = expandedArticles.has(art.id);
+            const takeawaysHtml = art.takeaways
+              .map(function (point) {
+                return `
+                  <li class="flex items-start gap-2 text-xs sm:text-[13px] text-ink-muted dark:text-neutral-300">
+                    <span class="text-burgundy dark:text-burgundy-dark mt-0.5">•</span>
+                    <span>${point}</span>
+                  </li>
+                `;
+              })
+              .join("");
+
+            return `
+              <article
+                class="article-card rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-7 shadow-editorial hover:shadow-editorialHover transition-all duration-200 flex flex-col justify-between"
+                data-article-id="${art.id}"
+                data-expanded="${isExpanded}"
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-4 mb-5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark font-medium">
+                        ${art.categoryLabel}
+                      </span>
+                      <span class="font-mono text-[10px] text-ink-soft dark:text-neutral-500">
+                        ${art.badge}
+                      </span>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark flex items-center justify-center text-ink-light dark:text-neutral-200 shrink-0">
+                      ${art.svg}
+                    </div>
+                  </div>
+
+                  <h3 class="text-lg sm:text-xl font-bold tracking-tight leading-snug text-ink-light dark:text-white">
+                    ${art.title}
+                  </h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-ink-muted dark:text-neutral-400">
+                    ${art.subtitle}
+                  </p>
+
+                  <!-- Expandable Preview Drawer -->
+                  <div class="article-drawer">
+                    <div class="article-drawer-inner">
+                      <div class="mt-4 pt-4 border-t border-hairline-light dark:border-hairline-dark">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy dark:text-burgundy-dark mb-2.5">
+                          Qué aplicas en 15 minutos
+                        </p>
+                        <ul class="space-y-2">
+                          ${takeawaysHtml}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-hairline-light/80 dark:border-hairline-dark/80 flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    data-toggle-article="${art.id}"
+                    class="article-toggle-btn inline-flex items-center gap-1.5 text-xs font-semibold text-ink-light dark:text-neutral-200 hover:text-burgundy dark:hover:text-burgundy-dark transition-colors"
+                  >
+                    <span>${isExpanded ? "Ocultar enfoque" : "Ver enfoque"}</span>
+                    <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-open-checkout
+                    class="text-xs font-mono text-burgundy dark:text-burgundy-dark hover:underline underline-offset-4"
+                  >
+                    Leer entrega completa →
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Wire expand/collapse drawer buttons
+        archiveGridEl.querySelectorAll(".article-toggle-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-toggle-article");
+            if (!id) return;
+            if (expandedArticles.has(id)) {
+              expandedArticles.delete(id);
+            } else {
+              expandedArticles.add(id);
+            }
+            renderArchiveGrid();
+          });
+        });
+
+        // Re-bind checkout buttons rendered inside dynamic cards
+        bindCheckoutTriggers();
+      }
+
+      renderArchiveFilters();
+      renderArchiveGrid();
+
+      /* =====================================================================
+       * 7. FAQ ACCORDION
+       * ===================================================================== */
+      document.querySelectorAll(".faq-trigger").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          const item = trigger.closest(".faq-item");
+          if (!item) return;
+          const isOpen = item.getAttribute("data-open") === "true";
+
+          // Close other items for a clean Patensify accordion rhythm
+          document.querySelectorAll(".faq-item").forEach(function (other) {
+            other.setAttribute("data-open", "false");
+          });
+
+          item.setAttribute("data-open", String(!isOpen));
+        });
+      });
+
+      /* =====================================================================
+       * 8. SCROLL REVEAL & RIGHT-SIDE PROGRESS TICKS
+       * ===================================================================== */
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      const sectionEls = document.querySelectorAll("[data-section]");
+      const tickEls = document.querySelectorAll("[data-tick]");
+
+      function setActiveTick(sectionId) {
+        tickEls.forEach(function (tick) {
+          const isMatch = tick.getAttribute("data-tick") === sectionId;
+          if (isMatch) {
+            tick.classList.add("w-5", "bg-ink-light", "dark:bg-white");
+            tick.classList.remove("w-2.5", "bg-neutral-300", "dark:bg-neutral-700");
+          } else {
+            tick.classList.remove("w-5", "bg-ink-light", "dark:bg-white");
+            tick.classList.add("w-2.5", "bg-neutral-300", "dark:bg-neutral-700");
+          }
+        });
+      }
+
+      if ("IntersectionObserver" in window && sectionEls.length > 0) {
+        const sectionObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute("data-section");
+                if (id) setActiveTick(id);
+              }
+            });
+          },
+          { threshold: 0.3 }
+        );
+
+        sectionEls.forEach(function (sec) {
+          sectionObserver.observe(sec);
+        });
+      }
+
+      /* =====================================================================
+       * 9. READING TIME COUNTER (PATENSIFY SIGNATURE FOOTER PILL)
+       * ===================================================================== */
+      const timeOnPageEl = document.getElementById("timeOnPage");
+      let secondsElapsed = 0;
+
+      if (timeOnPageEl) {
+        timeOnPageEl.textContent = "0:01";
+        window.setInterval(function () {
+          secondsElapsed += 1;
+          const mins = Math.floor(secondsElapsed / 60);
+          const secs = secondsElapsed % 60;
+          timeOnPageEl.textContent = mins + ":" + String(secs).padStart(2, "0");
+        }, 1000);
+      }
+
+      /* =====================================================================
+       * 10. CHECKOUT MODAL LOGIC
+       * ===================================================================== */
+      const checkoutModal = document.getElementById("checkoutModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const cancelModalBtn = document.getElementById("cancelModalBtn");
+      const confirmCheckoutBtn = document.getElementById("confirmCheckoutBtn");
+      const checkoutNotice = document.getElementById("checkoutNotice");
+
+      function openCheckoutModal() {
+        if (!checkoutModal) return;
+        checkoutModal.classList.remove("hidden");
+        checkoutModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+        if (checkoutNotice) {
+          checkoutNotice.classList.add("hidden");
+          checkoutNotice.textContent = "";
+        }
+      }
+
+      function closeCheckoutModal() {
+        if (!checkoutModal) return;
+        checkoutModal.classList.add("hidden");
+        checkoutModal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      function bindCheckoutTriggers() {
+        document.querySelectorAll("[data-open-checkout]").forEach(function (btn) {
+          if (btn.dataset.checkoutBound === "true") return;
+          btn.dataset.checkoutBound = "true";
+          btn.addEventListener("click", openCheckoutModal);
+        });
+      }
+
+      bindCheckoutTriggers();
+
+      if (closeModalBtn) closeModalBtn.addEventListener("click", closeCheckoutModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener("click", closeCheckoutModal);
+
+      if (checkoutModal) {
+        checkoutModal.addEventListener("click", function (e) {
+          if (e.target === checkoutModal) closeCheckoutModal();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeCheckoutModal();
+      });
+
+      if (confirmCheckoutBtn) {
+        confirmCheckoutBtn.addEventListener("click", function () {
+          const isPlaceholder = CHECKOUT_URL.includes("tu-enlace-mas-revolucionarios");
+          if (isPlaceholder) {
+            if (checkoutNotice) {
+              checkoutNotice.textContent =
+                "Pega tu enlace real de Payhip o Substack en la variable CHECKOUT_URL del código para redirigir directo al pago.";
+              checkoutNotice.classList.remove("hidden");
+            }
+            return;
+          }
+
+          try {
+            window.open(CHECKOUT_URL, "_blank", "noopener,noreferrer");
+            closeCheckoutModal();
+          } catch (err) {
+            window.location.href = CHECKOUT_URL;
+          }
+        });
+      }
+
+      /* =====================================================================
+       * 11. INITIALIZE CANVAS ANIMATION ON LOAD
+       * ===================================================================== */
+      if (document.readyState === "complete") {
+        initDotMatrix();
+      } else {
+        window.addEventListener("load", initDotMatrix);
+      }
+    })();
+  </script>
+</body>
+</html>
