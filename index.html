@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MÁS REVOLUCIONARIOS — Acceso Vitalicio | Por MASINNOVACIONES</title>
-  <meta name="description" content="Un solo pago de $19 USD para acceder de por vida a Más Revolucionarios. Marcos prácticos de múltiples industrias sobre dinero, tiempo, habilidades, decisiones y relaciones, más acceso anticipado a lanzamientos secretos." />
+  <meta name="description" content="Un solo pago de $19 USD para acceder de por vida a Más Revolucionarios. Playbooks de 15 minutos o menos de referentes de distintas industrias, más el programa completo Nada que Probar ($49 USD) gratis." />
 
   <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,34 +25,33 @@
           },
           colors: {
             canvas: {
-              light: '#FAFAFA',
-              dark: '#0A0A0A',
+              light: '#FFFFFF',
+              dark: '#000000',
             },
             surface: {
               light: '#FFFFFF',
-              dark: '#141414',
+              warm: '#FAFAFA',
+              subtle: '#F7F7F7',
+              dark: '#111111',
+              darkSubtle: '#161616',
             },
             ink: {
-              light: '#111111',
-              muted: '#737373',
-              soft: '#8E8E8E',
-            },
-            burgundy: {
-              DEFAULT: '#6E1423',
-              deep: '#5E0B15',
-              soft: '#F7EEF0',
-              dark: '#B83B4D',
-              darkSoft: '#231216',
+              light: '#000000',
+              primary: '#111111',
+              muted: '#666666',
+              soft: '#71717A',
+              darkPrimary: '#FFFFFF',
+              darkMuted: '#A1A1AA',
             },
             hairline: {
               light: '#E5E5E5',
-              dark: '#242424',
+              dark: '#262626',
             }
           },
           boxShadow: {
-            editorial: '0 1px 2px rgba(17,17,17,0.03), 0 14px 36px -14px rgba(17,17,17,0.07)',
-            editorialHover: '0 3px 8px rgba(17,17,17,0.05), 0 22px 48px -16px rgba(110,20,35,0.14)',
-            phone: '0 30px 70px -18px rgba(17,17,17,0.34), 0 12px 26px -12px rgba(17,17,17,0.22)',
+            editorial: '0 1px 2px rgba(0,0,0,0.03), 0 14px 36px -14px rgba(0,0,0,0.06)',
+            editorialHover: '0 4px 12px rgba(0,0,0,0.06), 0 22px 48px -16px rgba(0,0,0,0.12)',
+            phone: '0 30px 70px -18px rgba(0,0,0,0.34), 0 12px 26px -12px rgba(0,0,0,0.22)',
           }
         }
       }
@@ -61,34 +60,31 @@
 
   <style>
     :root {
-      --bg-canvas: #FAFAFA;
+      --bg-canvas: #FFFFFF;
       --bg-surface: #FFFFFF;
-      --text-ink: #111111;
-      --text-muted: #737373;
-      --accent: #6E1423;
+      --bg-secondary: #FAFAFA;
+      --text-ink: #000000;
+      --text-muted: #666666;
+      --accent: #000000;
+      --accent-hover: #222222;
       --border-hairline: #E5E5E5;
     }
 
     .dark {
-      --bg-canvas: #0A0A0A;
-      --bg-surface: #141414;
+      --bg-canvas: #000000;
+      --bg-surface: #111111;
+      --bg-secondary: #0A0A0A;
       --text-ink: #FFFFFF;
-      --text-muted: #A3A3A3;
-      --accent: #B83B4D;
-      --border-hairline: #242424;
+      --text-muted: #A1A1AA;
+      --accent: #FFFFFF;
+      --accent-hover: #E5E5E5;
+      --border-hairline: #262626;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* Wide geometric brand wordmark */
-    .brand-wordmark {
-      letter-spacing: 0.2em;
-      font-weight: 700;
-      text-transform: uppercase;
     }
 
     /* Smooth IntersectionObserver reveal */
@@ -179,45 +175,47 @@
   </style>
 </head>
 
-<body class="bg-canvas-light dark:bg-canvas-dark text-ink-light dark:text-white transition-colors duration-300 overflow-x-hidden selection:bg-burgundy/15 selection:text-burgundy dark:selection:bg-burgundy-dark/30 dark:selection:text-white pb-20 lg:pb-0">
+<body class="bg-canvas-light dark:bg-canvas-dark text-ink-light dark:text-ink-darkPrimary transition-colors duration-300 overflow-x-hidden selection:bg-black/10 selection:text-black dark:selection:bg-white/20 dark:selection:text-white pb-20 lg:pb-0">
 
   <!-- ===================================================================== -->
-  <!-- 1. STICKY FROSTED-GLASS NAVBAR                                        -->
+  <!-- 1. STICKY FROSTED-GLASS NAVBAR (CLEAN TYPOGRAPHIC MR + BRAND)         -->
   <!-- ===================================================================== -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-canvas-light/85 dark:bg-canvas-dark/85 backdrop-blur-md border-b border-hairline-light/80 dark:border-hairline-dark/80 transition-colors duration-300">
+  <header class="fixed top-0 inset-x-0 z-50 bg-canvas-light/90 dark:bg-canvas-dark/90 backdrop-blur-md border-b border-hairline-light dark:border-hairline-dark transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Left: MR · MÁS REVOLUCIONARIOS -->
-      <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none min-w-0">
-        <span class="w-7 h-7 rounded-full bg-ink-light dark:bg-white text-white dark:text-ink-light flex items-center justify-center text-[11px] font-extrabold shrink-0">
+      <!-- Left: Clean Typographic MR Letters (No Circle) + MÁS REVOLUCIONARIOS -->
+      <a href="#inicio" aria-label="Más Revolucionarios — Inicio" class="flex items-center gap-2.5 group focus:outline-none min-w-0">
+        <span class="font-extrabold text-base sm:text-lg tracking-[-0.05em] text-black dark:text-white leading-none select-none">
           MR
         </span>
-        <span class="brand-wordmark text-[11px] sm:text-[12px] text-ink-light dark:text-white truncate">
-          MR · MÁS REVOLUCIONARIOS
+        <span class="h-4 w-px bg-neutral-300 dark:bg-neutral-700 shrink-0" aria-hidden="true"></span>
+        <span class="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-black dark:text-white truncate">
+          MÁS REVOLUCIONARIOS
         </span>
       </a>
 
       <!-- Center: Anchor links (Desktop) -->
-      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-ink-muted dark:text-neutral-400">
-        <a href="#el-problema" class="hover:text-ink-light dark:hover:text-white transition-colors">El problema</a>
-        <a href="#diferencia-real" class="hover:text-ink-light dark:hover:text-white transition-colors">Diferencia real</a>
-        <a href="#cinco-areas" class="hover:text-ink-light dark:hover:text-white transition-colors">5 Áreas</a>
-        <a href="#archivo" class="hover:text-ink-light dark:hover:text-white transition-colors">Archivo</a>
-        <a href="#preguntas" class="hover:text-ink-light dark:hover:text-white transition-colors">Preguntas</a>
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-ink-muted dark:text-ink-darkMuted">
+        <a href="#el-freno" class="hover:text-black dark:hover:text-white transition-colors">El freno real</a>
+        <a href="#cinco-areas" class="hover:text-black dark:hover:text-white transition-colors">5 Áreas</a>
+        <a href="#archivo" class="hover:text-black dark:hover:text-white transition-colors">Archivo</a>
+        <a href="#bono-nada-que-probar" class="hover:text-black dark:hover:text-white transition-colors">Bono $49</a>
+        <a href="#comparativa" class="hover:text-black dark:hover:text-white transition-colors">Comparativa</a>
+        <a href="#preguntas" class="hover:text-black dark:hover:text-white transition-colors">Preguntas</a>
       </nav>
 
-      <!-- Right: Light/Dark Theme Toggle + Direct Payhip Pill CTA + Mobile Menu -->
+      <!-- Right: Light/Dark Theme Toggle + Direct Payhip Monochrome CTA + Mobile Menu -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <button
           id="themeToggle"
           type="button"
           aria-label="Cambiar entre modo claro y modo oscuro"
-          class="w-9 h-9 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex items-center justify-center text-ink-light dark:text-neutral-200 hover:border-burgundy dark:hover:border-burgundy-dark transition-colors"
+          class="w-9 h-9 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex items-center justify-center text-ink-light dark:text-ink-darkPrimary hover:border-black dark:hover:border-white transition-colors"
         >
-          <!-- Moon icon (light mode) -->
+          <!-- Moon icon (shown in light mode) -->
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
           </svg>
-          <!-- Sun icon (dark mode) -->
+          <!-- Sun icon (shown in dark mode) -->
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4" />
             <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
@@ -229,7 +227,7 @@
           target="_blank"
           rel="noopener"
           data-checkout-cta
-          class="hidden sm:inline-flex items-center justify-center rounded-full bg-ink-light dark:bg-white text-white dark:text-ink-light px-4 py-2 text-xs sm:text-[13px] font-semibold hover:bg-burgundy dark:hover:bg-burgundy-dark dark:hover:text-white transition-all duration-200 shadow-sm"
+          class="hidden sm:inline-flex items-center justify-center rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black px-4 py-2 text-xs sm:text-[13px] font-semibold transition-all duration-200 shadow-sm"
         >
           Entrar por $19 USD
         </a>
@@ -240,7 +238,7 @@
           type="button"
           aria-label="Abrir menú de navegación"
           aria-expanded="false"
-          class="lg:hidden w-9 h-9 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex items-center justify-center text-ink-light dark:text-white"
+          class="lg:hidden w-9 h-9 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark flex items-center justify-center text-ink-light dark:text-ink-darkPrimary"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -251,21 +249,22 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-5 py-5 space-y-2.5 shadow-lg">
-      <a href="#el-problema" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">El problema</a>
-      <a href="#diferencia-real" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">Diferencia real</a>
-      <a href="#cinco-areas" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">5 Áreas</a>
-      <a href="#archivo" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">Archivo</a>
-      <a href="#circulo-privado" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">Círculo privado</a>
-      <a href="#preguntas" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-neutral-200">Preguntas</a>
+      <a href="#el-freno" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-ink-darkPrimary">01 · El freno real</a>
+      <a href="#cinco-areas" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-ink-darkPrimary">02 · Las 5 áreas</a>
+      <a href="#archivo" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-ink-darkPrimary">03 · Archivo disponible</a>
+      <a href="#bono-nada-que-probar" class="mobile-nav-link block py-1.5 text-sm font-semibold text-black dark:text-white">Bono incluido: Nada que Probar ($49 USD)</a>
+      <a href="#comparativa" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-ink-darkPrimary">04 · Comparativa y ahorro</a>
+      <a href="#entrada-vitalicia" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-ink-darkPrimary">05 · Entrada vitalicia</a>
+      <a href="#preguntas" class="mobile-nav-link block py-1.5 text-sm font-medium text-ink-light dark:text-ink-darkPrimary">06 · Preguntas frecuentes</a>
       <div class="pt-3">
         <a
           href="https://payhip.com/buy?s=1&cart_links%5B%5D=SeHyb&qty%5BSeHyb%5D=1"
           target="_blank"
           rel="noopener"
           data-checkout-cta
-          class="flex items-center justify-center w-full rounded-full bg-burgundy dark:bg-burgundy-dark text-white py-3 text-sm font-semibold"
+          class="flex items-center justify-center w-full rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black py-3 text-sm font-semibold"
         >
-          Entrar por $19 USD →
+          Entrar a Más Revolucionarios por $19 USD →
         </a>
       </div>
     </div>
@@ -275,53 +274,81 @@
   <!-- RIGHT-SIDE VERTICAL SCROLL PROGRESS TICKS                             -->
   <!-- ===================================================================== -->
   <aside aria-label="Progreso de lectura" class="hidden 2xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3">
-    <a href="#inicio" data-tick="inicio" title="Inicio" class="progress-tick block h-[2px] w-5 bg-ink-light dark:bg-white rounded-full"></a>
-    <a href="#el-problema" data-tick="el-problema" title="01 — El freno diario" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
-    <a href="#diferencia-real" data-tick="diferencia-real" title="02 — La diferencia real" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
-    <a href="#cinco-areas" data-tick="cinco-areas" title="03 — Las 5 áreas" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
-    <a href="#archivo" data-tick="archivo" title="04 — Archivo disponible hoy" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
-    <a href="#circulo-privado" data-tick="circulo-privado" title="05 — Círculo privado" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
-    <a href="#eleccion-final" data-tick="eleccion-final" title="06 — Tú eliges cómo avanzar" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#inicio" data-tick="inicio" title="Inicio" class="progress-tick block h-[2px] w-5 bg-black dark:bg-white rounded-full"></a>
+    <a href="#el-freno" data-tick="el-freno" title="01 — El freno real" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#cinco-areas" data-tick="cinco-areas" title="02 — Las 5 áreas" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#archivo" data-tick="archivo" title="03 — Archivo disponible" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#bono-nada-que-probar" data-tick="bono-nada-que-probar" title="Bono: Nada que Probar" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#comparativa" data-tick="comparativa" title="04 — Comparativa y ahorro" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#entrada-vitalicia" data-tick="entrada-vitalicia" title="05 — Entrada vitalicia" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
+    <a href="#preguntas" data-tick="preguntas" title="06 — Preguntas frecuentes" class="progress-tick block h-[2px] w-2.5 bg-neutral-300 dark:bg-neutral-700 rounded-full hover:w-4"></a>
   </aside>
 
   <main>
     <!-- =================================================================== -->
-    <!-- 2. HERO SECTION (PATENSIFY TWO-TONE HEADLINE + DOT-MATRIX + PHONE)  -->
+    <!-- 2. HERO / ENTRADA PRINCIPAL                                         -->
     <!-- =================================================================== -->
     <section id="inicio" data-section="inicio" class="pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl mx-auto text-center">
         <!-- Eyebrow Pill -->
-        <div class="inline-flex items-center gap-2 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-3.5 py-1.5 mb-7 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-burgundy dark:bg-burgundy-dark"></span>
-          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink-muted dark:text-neutral-400">
-            POR MASINNOVACIONES · ACCESO VITALICIO
+        <div class="inline-flex items-center gap-2 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-dark px-4 py-1.5 mb-7 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-black dark:bg-white"></span>
+          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-ink-muted dark:text-ink-darkMuted">
+            MÁS REVOLUCIONARIOS · ACCESO VITALICIO · PAGO ÚNICO DE $19 USD
           </span>
         </div>
 
         <!-- Patensify Two-Tone Headline -->
-        <h1 class="text-3xl sm:text-5xl md:text-[54px] font-bold tracking-[-0.03em] leading-[1.1]">
-          <span class="block text-ink-muted dark:text-neutral-500">
-            Un reel de sesenta segundos te inspira.
+        <h1 class="text-3xl sm:text-5xl md:text-[52px] font-bold tracking-[-0.03em] leading-[1.12]">
+          <span class="block text-ink-muted dark:text-ink-darkMuted">
+            El 90 % de los consejos que ves en redes solo suenan bien;
           </span>
-          <span class="block text-ink-light dark:text-white mt-2">
-            Pero depender de piezas sueltas te dispersa, te bloquea y te estanca.
+          <span class="block text-black dark:text-white mt-2">
+            apenas el 10 % funciona cuando toca resolver un problema real.
           </span>
         </h1>
 
-        <!-- Hero Balanced Flow Copy -->
-        <div class="mt-7 max-w-2xl mx-auto space-y-4 text-[15px] sm:text-[17px] leading-relaxed text-ink-muted dark:text-neutral-400">
+        <!-- Hero Subheadline Paragraphs -->
+        <div class="mt-7 max-w-2xl mx-auto space-y-4 text-[15px] sm:text-[17px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
           <p>
-            Guardas decenas de consejos al día. Ves clips de distintas personas hablando de dinero, productividad, hábitos y negocios. Sientes que aprendes mucho.
+            Separar ese 10 % por tu cuenta te cuesta meses de lectura, prueba y error —y un solo error en una decisión importante te cuesta miles de dólares o años de estancamiento.
           </p>
-          <p>
-            Pero cuando te sientas a resolver un problema real en tu vida o en tu proyecto, te quedas en blanco. Te estresas porque tienes demasiadas ideas sueltas en la cabeza y ningún sistema claro para ejecutarlas.
+          <p class="text-ink-primary dark:text-ink-darkPrimary/90">
+            En <strong class="font-semibold text-black dark:text-white">Más Revolucionarios</strong> (respaldado por MASINNOVACIONES) recibes ese filtro ya resuelto cada semana en playbooks de <span class="underline decoration-black dark:decoration-white decoration-2 underline-offset-4">15 minutos o menos</span>: ideas de referentes de distintas industrias cruzadas y aterrizadas a pasos claros para que tomes mejores decisiones, blindes tu tiempo y avances meses antes que el promedio, saliendo de la ansiedad y el revuelo diario para enfocarte en lo importante.
           </p>
-          <p class="text-ink-light dark:text-neutral-200 font-medium">
-            El problema no eres tú. El problema es intentar construir una vida extraordinaria consumiendo fragmentos de un minuto.
-          </p>
-          <p>
-            <strong class="font-semibold text-ink-light dark:text-white">Más Revolucionarios</strong> existe para darte lo que nunca cabe en un reel, un carrusel o un post suelto. Cada semana tomas en un solo lugar lo mejor de las personas más innovadoras de distintas industrias, bajado a marcos de trabajo sencillos, rápidos y prácticos para que construyas la <span class="font-serif italic text-[1.15em] text-burgundy dark:text-burgundy-dark">visión de vida</span> que deseas tener.
-          </p>
+        </div>
+
+        <!-- 3 Value Bullets -->
+        <div class="mt-8 max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-3.5 text-left">
+          <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-dark p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-black dark:bg-white shrink-0"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-black dark:text-white">Retorno inmediato</span>
+            </div>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+              Si una sola lectura te evita una mala decisión, te devuelve 5 horas a la semana o mejora tus ingresos, ya pagaste tu entrada diez veces.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-dark p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-black dark:bg-white shrink-0"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-black dark:text-white">Cero mensualidades</span>
+            </div>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+              Pagas $19 USD una sola vez hoy y conservas el acceso de por vida (mientras otras apps te cobran $360 USD en dos años por resúmenes genéricos).
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-black/25 dark:border-white/25 bg-[#F4F4F5] dark:bg-surface-darkSubtle p-4">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-black dark:bg-white shrink-0"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-black dark:text-white">Bono independiente incluido</span>
+            </div>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-ink-primary dark:text-ink-darkPrimary/90">
+              Te llevas gratis el programa completo <strong>Nada que Probar</strong> (valorado en $49 USD) sin pagar un centavo más.
+            </p>
+          </div>
         </div>
 
         <!-- Primary Pill CTA -->
@@ -331,18 +358,17 @@
             target="_blank"
             rel="noopener"
             data-checkout-cta
-            class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-burgundy hover:bg-burgundy-deep dark:bg-white dark:hover:bg-burgundy-dark text-white dark:text-ink-light dark:hover:text-white px-7 py-4 sm:px-9 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial hover:shadow-editorialHover"
+            class="group inline-flex items-center justify-center gap-2.5 rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black px-7 py-4 sm:px-9 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial hover:shadow-editorialHover"
           >
-            <span>Entrar a Más Revolucionarios por $19 USD</span>
-            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            <span>Entrar a Más Revolucionarios por $19 USD →</span>
           </a>
-          <p class="mt-3.5 text-xs sm:text-[13px] text-ink-soft dark:text-neutral-500">
-            Pago único de por vida · Sin suscripciones mensuales · Sube pronto a $29 USD
+          <p class="mt-3.5 text-xs sm:text-[13px] text-ink-soft dark:text-ink-darkMuted">
+            Acceso vitalicio · Pago único · Puede subir a $29 USD o más en cualquier momento
           </p>
         </div>
       </div>
 
-      <!-- HERO CENTERPIECE VISUAL: Interactive +1,000 Dot-Matrix Canvas + iPhone Mockup + 3 Floating Pills -->
+      <!-- HERO CENTERPIECE VISUAL: Interactive +1,000 Dot-Matrix Canvas + Typographic MR Lockup + iPhone Mockup -->
       <div class="max-w-5xl mx-auto mt-14 sm:mt-16">
         <div id="heroVisualStage" class="relative rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-4 sm:px-10 pt-10 sm:pt-12 pb-10 sm:pb-12 shadow-editorial overflow-hidden">
           <!-- Interactive Patensify +1,000 Dot-Matrix Canvas Backdrop -->
@@ -352,42 +378,48 @@
             class="absolute inset-0 w-full h-full pointer-events-auto opacity-85 dark:opacity-90"
           ></canvas>
 
-          <!-- Brand Header Lockup inside Stage -->
-          <div class="text-center relative z-10 mb-8 sm:mb-10 pointer-events-none">
-            <p class="brand-wordmark text-base sm:text-2xl md:text-[26px] text-ink-light dark:text-white">
-              MÁSREVOLUCIONARIOS
-            </p>
-            <p class="font-mono text-[10px] sm:text-xs tracking-[0.26em] uppercase text-burgundy dark:text-burgundy-dark mt-1.5">
-              ACCESO VITALICIO
+          <!-- Clean Typographic Brand Lockup inside Stage (No Circle Around MR) -->
+          <div class="relative z-10 mb-8 sm:mb-10 flex flex-col items-center pointer-events-none select-none">
+            <div class="flex items-center gap-3">
+              <span class="font-extrabold text-xl sm:text-2xl tracking-[-0.05em] text-black dark:text-white leading-none">
+                MR
+              </span>
+              <span class="h-5 w-px bg-neutral-300 dark:bg-neutral-700" aria-hidden="true"></span>
+              <span class="text-sm sm:text-lg font-extrabold tracking-[0.22em] uppercase text-black dark:text-white leading-none">
+                MÁSREVOLUCIONARIOS
+              </span>
+            </div>
+            <p class="font-mono text-[10px] sm:text-xs tracking-[0.24em] uppercase text-ink-muted dark:text-ink-darkMuted mt-2.5 font-medium">
+              ACCESO VITALICIO · PAGO ÚNICO DE $19 USD
             </p>
           </div>
 
-          <!-- Grid: Left Floating Pill | Center Tilted iPhone Mockup | Right Floating Pills -->
+          <!-- Grid: Left Floating Proof Pill | Center Tilted iPhone Mockup | Right Floating Proof Pills -->
           <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-            <!-- Left Flanking Floating Pill (Desktop) -->
+            <!-- Left Flanking Floating Proof Pill (Desktop) -->
             <div class="hidden lg:flex lg:col-span-3 flex-col items-end gap-4">
               <div class="w-full rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md p-4 shadow-editorial">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0">
+                  <span class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8" />
                     </svg>
                   </span>
                   <div>
-                    <p class="text-xs font-bold text-ink-light dark:text-white">+1,000 clientes en +15 países</p>
-                    <p class="text-[11px] text-ink-soft dark:text-neutral-400">Respaldo editorial MASINNOVACIONES</p>
+                    <p class="text-xs font-bold text-black dark:text-white">+1,000 clientes en +15 países</p>
+                    <p class="text-[11px] text-ink-soft dark:text-ink-darkMuted">Sistemas validados en la práctica</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Center: Sleek Dark-Mode iPhone Reading Screen -->
+            <!-- Center: Sleek Dark-Mode iPhone Reading Screen with Clean Typographic Header -->
             <div class="lg:col-span-6 flex justify-center phone-stage py-1">
               <div class="phone-chassis relative w-full max-w-[320px] sm:max-w-[350px] rounded-[42px] p-[9px] bg-gradient-to-b from-neutral-600 via-neutral-800 to-neutral-900 shadow-phone">
                 <!-- Inner Screen -->
-                <div class="rounded-[34px] bg-[#0B0B0C] text-white overflow-hidden border border-white/10">
+                <div class="rounded-[34px] bg-[#000000] text-white overflow-hidden border border-white/10">
                   <!-- Top iOS Status Bar + Dynamic Island -->
                   <div class="px-6 pt-3 pb-2 flex items-center justify-between text-[10px] font-medium text-neutral-300">
                     <span>12:47</span>
@@ -400,11 +432,13 @@
                     </div>
                   </div>
 
-                  <!-- App Header inside Phone -->
-                  <div class="px-5 py-2.5 border-b border-white/10 flex items-center justify-between">
-                    <span class="text-[9px] tracking-[0.2em] uppercase text-neutral-300 font-semibold">
-                      MÁSREVOLUCIONARIOS
-                    </span>
+                  <!-- App Header inside Phone: Clean Typographic MR + MÁSREVOLUCIONARIOS (No Circle) -->
+                  <div class="px-5 py-2.5 border-b border-white/10 bg-black flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="font-extrabold text-xs tracking-[-0.05em] text-white leading-none">MR</span>
+                      <span class="h-3 w-px bg-white/25" aria-hidden="true"></span>
+                      <span class="text-[9.5px] font-bold tracking-[0.18em] uppercase text-white leading-none">MÁSREVOLUCIONARIOS</span>
+                    </div>
                     <span class="w-5 h-5 rounded-full border border-white/15 flex items-center justify-center text-neutral-400">
                       <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" d="M4 8h16M4 12h16M4 16h16" />
@@ -413,18 +447,18 @@
                   </div>
 
                   <!-- Article Body inside Phone -->
-                  <div class="px-5 py-4 space-y-3.5 text-left">
+                  <div class="px-5 py-4 space-y-3.5 text-left bg-[#0B0B0C]">
                     <h2 class="text-[15px] sm:text-[16px] font-bold leading-snug tracking-tight text-white">
                       IV. El mapa completo y tu bloque de una hora mañana
                     </h2>
 
-                    <!-- Minimalist Monochrome Diagram Card -->
+                    <!-- Minimalist Pure Monochrome Diagram Card -->
                     <div class="rounded-xl border border-white/15 bg-[#121214] p-3.5">
                       <p class="text-[9px] font-extrabold tracking-[0.14em] uppercase text-center text-white">
                         TRABAJAR MÁS DURO NO TE HACE RICO
                       </p>
                       <p class="text-[8px] text-center text-neutral-400 mt-0.5 mb-3">
-                        Mapa visual de apalancamiento · Más Revolucionarios
+                        Playbook de 15 min · Más Revolucionarios
                       </p>
 
                       <!-- Crisp Mini Flow Diagram -->
@@ -433,8 +467,8 @@
                           <span class="block font-mono text-[7px] text-neutral-400">NIVEL 01</span>
                           <span class="block text-[8px] font-bold text-white leading-tight mt-0.5">TIEMPO Y HABILIDAD</span>
                         </div>
-                        <div class="rounded-lg border border-burgundy-dark/80 bg-burgundy-dark/20 px-2 py-2 text-center">
-                          <span class="block font-mono text-[7px] text-rose-300">NIVEL 02</span>
+                        <div class="rounded-lg border border-white/55 bg-white/15 px-2 py-2 text-center">
+                          <span class="block font-mono text-[7px] text-neutral-200">NIVEL 02</span>
                           <span class="block text-[8px] font-bold text-white leading-tight mt-0.5">ESCALA TU VALOR</span>
                         </div>
                         <div class="rounded-lg border border-white/25 bg-white/10 px-2 py-2 text-center">
@@ -454,7 +488,7 @@
                       Cuando juntas estas piezas, entiendes por qué la mayoría pasa años corriendo sin salir del mismo lugar. Confunden movimiento con avance.
                     </p>
                     <div class="flex items-start gap-2 text-[11px] leading-relaxed text-neutral-400">
-                      <span class="mt-1.5 w-1 h-1 rounded-full bg-burgundy-dark shrink-0"></span>
+                      <span class="mt-1.5 w-1 h-1 rounded-full bg-white shrink-0"></span>
                       <span>Tu espacio libre para pensar y diseñar tu vida es tu primer activo estratégico, no llenar tu agenda de urgencias.</span>
                     </div>
                   </div>
@@ -472,50 +506,50 @@
               </div>
             </div>
 
-            <!-- Right Flanking Floating Pills (Desktop) -->
+            <!-- Right Flanking Floating Proof Pills (Desktop) -->
             <div class="hidden lg:flex lg:col-span-3 flex-col items-start gap-4">
               <div class="w-full rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md p-4 shadow-editorial">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0">
+                  <span class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-black dark:text-white flex items-center justify-center shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                       <circle cx="12" cy="12" r="9" />
                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
                     </svg>
                   </span>
                   <div>
-                    <p class="text-xs font-bold text-ink-light dark:text-white">Lecturas de 15 min aplicables hoy</p>
-                    <p class="text-[11px] text-ink-soft dark:text-neutral-400">Sin relleno ni videos interminables</p>
+                    <p class="text-xs font-bold text-black dark:text-white">Lecturas de 15 min o menos</p>
+                    <p class="text-[11px] text-ink-soft dark:text-ink-darkMuted">Directo al grano, cero relleno</p>
                   </div>
                 </div>
               </div>
 
-              <div class="w-full rounded-2xl border border-burgundy/30 dark:border-burgundy-dark/45 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md p-4 shadow-editorial">
+              <div class="w-full rounded-2xl border border-black/25 dark:border-white/25 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md p-4 shadow-editorial">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-full bg-burgundy text-white dark:bg-burgundy-dark flex items-center justify-center shrink-0 text-xs font-bold">
+                  <span class="w-8 h-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0 text-xs font-bold">
                     ✦
                   </span>
                   <div>
-                    <p class="text-xs font-bold text-ink-light dark:text-white">Acceso anticipado a lanzamientos secretos</p>
-                    <p class="text-[11px] text-ink-soft dark:text-neutral-400">Incluido en tu pago único</p>
+                    <p class="text-xs font-bold text-black dark:text-white">Respaldado por MASINNOVACIONES</p>
+                    <p class="text-[11px] text-ink-soft dark:text-ink-darkMuted">Curaduría editorial de múltiples industrias</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Mobile / Tablet 3 Floating Pills Strip -->
-          <div class="mt-8 pt-6 border-t border-hairline-light/80 dark:border-hairline-dark/80 grid grid-cols-1 sm:grid-cols-3 gap-3 lg:hidden relative z-10">
-            <div class="flex items-center gap-3 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light/95 dark:bg-canvas-dark/85 px-4 py-3">
-              <span class="w-2 h-2 rounded-full bg-burgundy dark:bg-burgundy-dark shrink-0"></span>
-              <p class="text-xs font-semibold text-ink-light dark:text-white">+1,000 clientes en +15 países</p>
+          <!-- Mobile / Tablet 3 Proof Pills Strip -->
+          <div class="mt-8 pt-6 border-t border-hairline-light dark:border-hairline-dark grid grid-cols-1 sm:grid-cols-3 gap-3 lg:hidden relative z-10">
+            <div class="flex items-center gap-3 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle/90 dark:bg-canvas-dark/90 px-4 py-3">
+              <span class="w-2 h-2 rounded-full bg-black dark:bg-white shrink-0"></span>
+              <p class="text-xs font-semibold text-black dark:text-white">+1,000 clientes en +15 países</p>
             </div>
-            <div class="flex items-center gap-3 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light/95 dark:bg-canvas-dark/85 px-4 py-3">
-              <span class="w-2 h-2 rounded-full bg-burgundy dark:bg-burgundy-dark shrink-0"></span>
-              <p class="text-xs font-semibold text-ink-light dark:text-white">Lecturas de 15 min aplicables hoy</p>
+            <div class="flex items-center gap-3 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle/90 dark:bg-canvas-dark/90 px-4 py-3">
+              <span class="w-2 h-2 rounded-full bg-black dark:bg-white shrink-0"></span>
+              <p class="text-xs font-semibold text-black dark:text-white">Lecturas de 15 min o menos</p>
             </div>
-            <div class="flex items-center gap-3 rounded-2xl border border-burgundy/30 dark:border-burgundy-dark/45 bg-surface-light/95 dark:bg-canvas-dark/85 px-4 py-3">
-              <span class="w-2 h-2 rounded-full bg-burgundy dark:bg-burgundy-dark shrink-0"></span>
-              <p class="text-xs font-semibold text-ink-light dark:text-white">Acceso anticipado a lanzamientos secretos</p>
+            <div class="flex items-center gap-3 rounded-2xl border border-black/25 dark:border-white/25 bg-surface-subtle/90 dark:bg-canvas-dark/90 px-4 py-3">
+              <span class="w-2 h-2 rounded-full bg-black dark:bg-white shrink-0"></span>
+              <p class="text-xs font-semibold text-black dark:text-white">Respaldado por MASINNOVACIONES</p>
             </div>
           </div>
         </div>
@@ -523,73 +557,72 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. SECTION 01 — EL FRENO DIARIO                                     -->
+    <!-- 3. SECTION 01 — EL FRENO REAL                                       -->
     <!-- =================================================================== -->
-    <section id="el-problema" data-section="el-problema" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+    <section id="el-freno" data-section="el-freno" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light dark:border-hairline-dark">
       <div class="max-w-5xl mx-auto">
         <!-- Patensify Asymmetric 2-Column Header -->
         <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
-          <div class="lg:col-span-7">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
-              01 — EL FRENO DIARIO
+          <div class="lg:col-span-8">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted dark:text-ink-darkMuted block mb-3">
+              01 — EL FRENO REAL
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
-              Por qué consumir consejos sueltos te está frenando.
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-black dark:text-white">
+              La batalla por tu atención (y por qué consumir piezas sueltas te cuesta años).
             </h2>
           </div>
-          <div class="lg:col-span-5">
-            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
-              Cuando consumes piezas cortas sin profundidad, pasa algo muy predecible.
+          <div class="lg:col-span-4">
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+              Las mejores respuestas nacen de cruzar ciencia, psicología, estrategia y liderazgo personal.
             </p>
           </div>
         </div>
 
-        <!-- Visual Stage: Two-Part Editorial Storytelling Card -->
+        <!-- Visual Stage: Editorial Storytelling + Las tres ventajas que recuperas aquí -->
         <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-10 shadow-editorial space-y-8">
-          <!-- Top Narrative Block -->
-          <div class="max-w-3xl space-y-4 text-[15px] sm:text-base leading-relaxed text-ink-muted dark:text-neutral-300">
+          <div class="max-w-3xl space-y-4 text-[15px] sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
             <p>
-              Primero te emocionas con una idea. Cinco minutos después ves otra que dice lo opuesto. Terminas disperso, saturado de información y bloqueado sin saber qué paso dar primero.
+              Hoy el mundo entero compite por secuestrar tu enfoque. Cuando consumes consejos sueltos en el scroll, primero te emocionas con una idea y cinco minutos después ves otra que dice lo opuesto. Terminas dispersa, saturada de ruido y atrapada en la ansiedad del revuelo diario sin energía para decidir con firmeza.
             </p>
             <p>
-              Y cuando intentas salir de ese estancamiento comprando un curso largo o siguiendo un solo método rígido, chocas con otro muro. Encerrarte en una sola receta te nubla la estrategia. Sientes que te faltan respuestas porque estás mirando el mundo desde una sola ventana, cuando las verdaderas soluciones están repartidas en distintas industrias.
+              Y cuando intentas salir de ese estancamiento comprando un curso largo o siguiendo un método rígido, chocas con otro muro: pierdes decenas de horas mirando una sola ventana, cuando las mejores respuestas nacen de cruzar ciencia, psicología, estrategia y liderazgo personal.
             </p>
           </div>
 
-          <!-- Bottom 2-Pillar Highlight Strip -->
+          <!-- Las tres ventajas que recuperas aquí -->
           <div class="pt-7 border-t border-hairline-light dark:border-hairline-dark">
-            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark mb-5">
-              Las dos piezas que hoy te faltan
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-black dark:text-white font-semibold mb-5">
+              Las tres ventajas que recuperas aquí:
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Pillar 1 -->
-              <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-canvas-light dark:bg-canvas-dark/70 p-6">
-                <div class="flex items-center gap-2.5 mb-3">
-                  <span class="w-7 h-7 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark font-mono text-xs font-semibold flex items-center justify-center">
-                    01
-                  </span>
-                  <h3 class="text-lg font-bold text-ink-light dark:text-white">
-                    Profundidad real
-                  </h3>
-                </div>
-                <p class="text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
-                  Entender el cómo completo detrás de cada idea sin videos interminables de relleno.
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Advantage 01 -->
+              <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-darkSubtle p-6">
+                <span class="inline-block font-mono text-xs font-semibold text-black dark:text-white mb-2">
+                  01 · Protección total de tu tiempo
+                </span>
+                <p class="text-sm leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Entiendes el cómo completo detrás de cada idea en 15 minutos o menos, sin videos interminables de relleno.
                 </p>
               </div>
 
-              <!-- Pillar 2 -->
-              <div class="rounded-2xl border border-burgundy/25 dark:border-burgundy-dark/40 bg-canvas-light dark:bg-canvas-dark/70 p-6">
-                <div class="flex items-center gap-2.5 mb-3">
-                  <span class="w-7 h-7 rounded-full bg-burgundy text-white dark:bg-burgundy-dark font-mono text-xs font-semibold flex items-center justify-center">
-                    02
-                  </span>
-                  <h3 class="text-lg font-bold text-ink-light dark:text-white">
-                    Amplitud inteligente
-                  </h3>
-                </div>
-                <p class="text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
-                  Tomar lo mejor de cada mundo según lo que tú necesitas resolver hoy para tener el tiempo y el control de tu vida.
+              <!-- Advantage 02 -->
+              <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-darkSubtle p-6">
+                <span class="inline-block font-mono text-xs font-semibold text-black dark:text-white mb-2">
+                  02 · Perspectivas conectadas, cero ruido
+                </span>
+                <p class="text-sm leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  En lugar de ideas sueltas que solo suenan bien, recibes puntos de vista cruzados y validados para resolver problemas reales hoy.
+                </p>
+              </div>
+
+              <!-- Advantage 03 -->
+              <div class="rounded-2xl border border-black/25 dark:border-white/25 bg-surface-subtle dark:bg-surface-darkSubtle p-6">
+                <span class="inline-block font-mono text-xs font-semibold text-black dark:text-white mb-2">
+                  03 · Playbooks iterados listos para aplicar
+                </span>
+                <p class="text-sm leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Te llevas estructuras probadas para tomar mejores decisiones, recuperar tu calma y avanzar sin quemar tus horas.
                 </p>
               </div>
             </div>
@@ -599,194 +632,23 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. SECTION 02 — LA DIFERENCIA REAL + COMPARISON + SAVINGS CALC      -->
+    <!-- 4. SECTION 02 — LAS 5 ÁREAS DE APLICACIÓN                           -->
     <!-- =================================================================== -->
-    <section id="diferencia-real" data-section="diferencia-real" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+    <section id="cinco-areas" data-section="cinco-areas" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light dark:border-hairline-dark">
       <div class="max-w-5xl mx-auto">
         <!-- Patensify Asymmetric Header -->
         <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
           <div class="lg:col-span-7">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
-              02 — LA DIFERENCIA REAL
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted dark:text-ink-darkMuted block mb-3">
+              02 — LAS 5 ÁREAS DE APLICACIÓN
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
-              Lo que te llevas cada semana en un solo lugar.
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-black dark:text-white">
+              Cinco pilares donde se define tu libertad y tu liderazgo personal.
             </h2>
           </div>
           <div class="lg:col-span-5">
-            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
-              Más Revolucionarios reemplaza el ruido de las redes sociales y el relleno de las plataformas genéricas por claridad ejecutable.
-            </p>
-          </div>
-        </div>
-
-        <div class="space-y-6">
-          <!-- Editorial Narrative Card -->
-          <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-10 shadow-editorial">
-            <div class="max-w-3xl space-y-4 text-[15px] sm:text-base leading-relaxed text-ink-muted dark:text-neutral-300">
-              <p>
-                En lugar de perder horas saltando de video en video buscando respuestas a medias, entras a un solo espacio privado donde tienes los aprendizajes más potentes de las mentes más innovadoras de múltiples industrias, desarrollados a la profundidad exacta para que los entiendas y los apliques de forma sencilla, rápida y práctica.
-              </p>
-              <p>
-                No te atas a una fórmula única. Te llevas un repertorio completo de marcos de trabajo para armar tu propia estrategia, ahorrar años de prueba y error y construir la visión de vida que quieres con enfoque real.
-              </p>
-              <p>
-                Cada entrega tiene el nivel de profundidad práctica de una guía independiente, pero sin relleno ni videos interminables que nunca terminas de ver. Aquí solo compartimos lo que realmente nos funciona y vemos que funciona en la vida real, para que nunca te estanques pagando algo que no consumes ni aplicas.
-              </p>
-            </div>
-          </div>
-
-          <!-- Patensify Comparison Table + Interactive Lifetime Savings Calculator -->
-          <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden shadow-editorial">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse min-w-[640px]">
-                <thead>
-                  <tr class="border-b border-hairline-light dark:border-hairline-dark">
-                    <th class="py-5 px-5 sm:px-7 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500 font-medium w-[22%]">
-                      Comparativa directa
-                    </th>
-                    <th class="py-5 px-5 sm:px-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-neutral-500 font-medium w-[37%]">
-                      Apps de resúmenes genéricos y membresías
-                    </th>
-                    <th class="py-5 px-5 sm:px-7 font-mono text-[11px] uppercase tracking-[0.12em] text-burgundy dark:text-burgundy-dark font-semibold w-[41%] bg-burgundy-soft/45 dark:bg-burgundy-darkSoft/45">
-                      Más Revolucionarios ($19 USD pago único)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-hairline-light/85 dark:divide-hairline-dark/85 text-sm">
-                  <!-- Row 1 -->
-                  <tr>
-                    <td class="py-5 px-5 sm:px-7 align-top font-bold text-ink-light dark:text-white">
-                      Enfoque del contenido
-                    </td>
-                    <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-neutral-400 leading-relaxed">
-                      Resúmenes fríos, desactualizados y sin contexto cercano
-                    </td>
-                    <td class="py-5 px-5 sm:px-7 align-top bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 text-ink-light dark:text-neutral-100 leading-relaxed font-medium">
-                      Marcos vivos y contextualizados desde lo que hoy funciona en distintas industrias
-                    </td>
-                  </tr>
-
-                  <!-- Row 2 -->
-                  <tr>
-                    <td class="py-5 px-5 sm:px-7 align-top font-bold text-ink-light dark:text-white">
-                      Modelo de cobro
-                    </td>
-                    <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-neutral-400 leading-relaxed">
-                      Pagos recurrentes cada mes aunque no abras la app
-                    </td>
-                    <td class="py-5 px-5 sm:px-7 align-top bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 text-ink-light dark:text-neutral-100 leading-relaxed font-medium">
-                      Un único pago vitalicio de $19 USD sin mensualidades ni cargos ocultos
-                    </td>
-                  </tr>
-
-                  <!-- Row 3 -->
-                  <tr>
-                    <td class="py-5 px-5 sm:px-7 align-top font-bold text-ink-light dark:text-white">
-                      Profundidad real
-                    </td>
-                    <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-neutral-400 leading-relaxed">
-                      Ideas sueltas difíciles de aterrizar a tu realidad
-                    </td>
-                    <td class="py-5 px-5 sm:px-7 align-top bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 text-ink-light dark:text-neutral-100 leading-relaxed font-medium">
-                      Guías prácticas de 15 minutos con estructura paso a paso para ejecutar hoy
-                    </td>
-                  </tr>
-
-                  <!-- Row 4 -->
-                  <tr>
-                    <td class="py-5 px-5 sm:px-7 align-top font-bold text-ink-light dark:text-white">
-                      Visión estratégica
-                    </td>
-                    <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-neutral-400 leading-relaxed">
-                      Te encierran en fórmulas rígidas de una sola ventana
-                    </td>
-                    <td class="py-5 px-5 sm:px-7 align-top bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 text-ink-light dark:text-neutral-100 leading-relaxed font-medium">
-                      Amplitud generalista para que armes tu propia estrategia de vida y negocio
-                    </td>
-                  </tr>
-
-                  <!-- Row 5 -->
-                  <tr>
-                    <td class="py-5 px-5 sm:px-7 align-top font-bold text-ink-light dark:text-white">
-                      Beneficios extra
-                    </td>
-                    <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-neutral-400 leading-relaxed">
-                      Ninguno fuera del catálogo básico
-                    </td>
-                    <td class="py-5 px-5 sm:px-7 align-top bg-burgundy-soft/20 dark:bg-burgundy-darkSoft/20 text-ink-light dark:text-neutral-100 leading-relaxed font-medium">
-                      Acceso anticipado a productos nuevos y materiales secretos que no salen al público
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Interactive Lifetime Savings Calculator Widget -->
-            <div class="p-6 sm:p-8 bg-canvas-light dark:bg-canvas-dark/80 border-t border-hairline-light dark:border-hairline-dark">
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="space-y-3 max-w-xl">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark font-semibold">
-                      Calculadora de ahorro vitalicio
-                    </span>
-                    <div class="inline-flex items-center rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-0.5" role="group" aria-label="Seleccionar horizonte de años">
-                      <button type="button" data-years="1" class="savings-btn px-3.5 py-1 rounded-full text-xs font-semibold text-ink-muted dark:text-neutral-400 hover:text-ink-light dark:hover:text-white transition-all">1 año</button>
-                      <button type="button" data-years="2" class="savings-btn px-3.5 py-1 rounded-full text-xs font-semibold bg-ink-light text-white dark:bg-white dark:text-ink-light transition-all">2 años</button>
-                      <button type="button" data-years="3" class="savings-btn px-3.5 py-1 rounded-full text-xs font-semibold text-ink-muted dark:text-neutral-400 hover:text-ink-light dark:hover:text-white transition-all">3 años</button>
-                    </div>
-                  </div>
-                  <p id="savingsSummaryText" class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-300">
-                    Apps de resúmenes o membresías ($15 USD/mes durante 2 años) suman <span class="font-semibold text-ink-light dark:text-white line-through">$360 USD</span> frente a <strong class="font-semibold text-burgundy dark:text-burgundy-dark">Más Revolucionarios ($19 USD pago único de por vida)</strong>.
-                  </p>
-                </div>
-
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
-                  <div class="rounded-2xl border border-burgundy/25 dark:border-burgundy-dark/45 bg-surface-light dark:bg-surface-dark px-5 py-3.5">
-                    <p id="savingsBadgeText" class="text-xl sm:text-2xl font-extrabold tracking-tight text-burgundy dark:text-burgundy-dark">
-                      Ahorras $341 USD en 2 años
-                    </p>
-                    <p class="text-[11px] text-ink-soft dark:text-neutral-400 mt-0.5">
-                      Sin perder jamás el acceso al catálogo
-                    </p>
-                  </div>
-
-                  <a
-                    href="https://payhip.com/buy?s=1&cart_links%5B%5D=SeHyb&qty%5BSeHyb%5D=1"
-                    target="_blank"
-                    rel="noopener"
-                    data-checkout-cta
-                    class="inline-flex items-center justify-center gap-2 rounded-full bg-ink-light dark:bg-white text-white dark:text-ink-light hover:bg-burgundy dark:hover:bg-burgundy-dark dark:hover:text-white px-6 py-3.5 text-xs sm:text-sm font-semibold transition-all shadow-sm"
-                  >
-                    <span>Entrar por $19 USD</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 5. SECTION 03 — LAS 5 ÁREAS                                         -->
-    <!-- =================================================================== -->
-    <section id="cinco-areas" data-section="cinco-areas" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
-      <div class="max-w-5xl mx-auto">
-        <!-- Patensify Asymmetric Header -->
-        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
-          <div class="lg:col-span-7">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
-              03 — LAS 5 ÁREAS
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
-              Cómo aplicas esto en las 5 áreas de tu vida.
-            </h2>
-          </div>
-          <div class="lg:col-span-5">
-            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
-              Todo lo que recibes dentro está aterrizado para que lo uses de inmediato en los cinco pilares donde se define tu libertad y tus resultados.
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+              Todo lo que recibes dentro está aterrizado para que lo uses de inmediato en los cinco pilares donde se define tu libertad y tu liderazgo personal:
             </p>
           </div>
         </div>
@@ -794,16 +656,16 @@
         <!-- Visual Stage: Interactive 5-Area Selector + Full 5-Card Readable Grid -->
         <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-5 sm:p-8 shadow-editorial space-y-6">
           <!-- Horizontal Tabs -->
-          <div id="areaTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Las 5 áreas de Más Revolucionarios">
+          <div id="areaTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Las 5 áreas de aplicación">
             <!-- Rendered by JS -->
           </div>
 
           <!-- Active Spotlight Card -->
-          <div id="areaSpotlight" class="rounded-2xl border border-burgundy/25 dark:border-burgundy-dark/40 bg-canvas-light dark:bg-canvas-dark/75 p-6 sm:p-8 transition-all duration-300">
+          <div id="areaSpotlight" class="rounded-2xl border border-black/20 dark:border-white/20 bg-surface-subtle dark:bg-surface-darkSubtle p-6 sm:p-8 transition-all duration-300">
             <!-- Rendered by JS -->
           </div>
 
-          <!-- Full 5-Card Grid View (All 5 immediately readable without extra clicks) -->
+          <!-- Full 5-Card Grid View -->
           <div id="areaFullGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
             <!-- Rendered by JS -->
           </div>
@@ -812,23 +674,23 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 6. SECTION 04 — ARCHIVO DISPONIBLE HOY (6 DELIVERIES + FILTERS)     -->
+    <!-- 5. SECTION 03 — ARCHIVO DISPONIBLE HOY + PRÓXIMOS PLAYBOOKS         -->
     <!-- =================================================================== -->
-    <section id="archivo" data-section="archivo" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+    <section id="archivo" data-section="archivo" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light dark:border-hairline-dark">
       <div class="max-w-5xl mx-auto">
         <!-- Patensify Asymmetric Header -->
         <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10">
           <div class="lg:col-span-7">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
-              04 — ARCHIVO DISPONIBLE HOY
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted dark:text-ink-darkMuted block mb-3">
+              03 — ARCHIVO DISPONIBLE HOY
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
-              Lo que ya está publicado dentro del archivo.
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-black dark:text-white">
+              Lo que ya está publicado dentro de la biblioteca.
             </h2>
           </div>
           <div class="lg:col-span-5">
-            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
-              En cuanto entras tienes acceso inmediato a estas entregas completas listas para leer en quince minutos y aplicar esta misma semana.
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+              En cuanto entras tienes acceso inmediato a estas entregas completas listas para leer en 15 minutos o menos y aplicar esta misma semana:
             </p>
           </div>
         </div>
@@ -838,170 +700,402 @@
           <!-- Rendered by JS -->
         </div>
 
-        <!-- 6 Sleek Editorial Cards -->
+        <!-- 5 Published MR Deliveries (Nada que Probar separated into its own standalone section below) -->
         <div id="archiveGrid" class="reveal grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Rendered by JS -->
+        </div>
+
+        <!-- Upcoming Playbooks Sub-section -->
+        <div class="reveal mt-12 rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-dark p-6 sm:p-8 shadow-editorial">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-hairline-light dark:border-hairline-dark">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted dark:text-ink-darkMuted font-semibold block mb-1">
+                Calendario editorial vivo
+              </span>
+              <h3 class="text-lg sm:text-xl font-bold tracking-tight text-black dark:text-white">
+                Próximos playbooks en desarrollo (Incluidos en tu acceso vitalicio sin costo extra)
+              </h3>
+            </div>
+            <span class="font-mono text-[11px] text-ink-soft dark:text-ink-darkMuted shrink-0">
+              Nuevas entregas cada semana
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-darkSubtle p-4">
+              <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-[#F4F4F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15 text-black dark:text-white font-semibold mb-2">
+                Relaciones
+              </span>
+              <p class="text-sm font-semibold text-black dark:text-white leading-snug">
+                El arte de poner límites claros sin culpa y sin romper vínculos importantes.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-darkSubtle p-4">
+              <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-[#F4F4F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15 text-black dark:text-white font-semibold mb-2">
+                Tiempo y Enfoque
+              </span>
+              <p class="text-sm font-semibold text-black dark:text-white leading-snug">
+                Arquitectura de energía para producir en horas lo que otros tardan semanas.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-darkSubtle p-4">
+              <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-[#F4F4F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15 text-black dark:text-white font-semibold mb-2">
+                Liderazgo y Habilidades
+              </span>
+              <p class="text-sm font-semibold text-black dark:text-white leading-snug">
+                Presencia, comunicación y seguridad personal para proyectar valor real y sostener decisiones difíciles.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-darkSubtle p-4">
+              <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-[#F4F4F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15 text-black dark:text-white font-semibold mb-2">
+                Economía Personal
+              </span>
+              <p class="text-sm font-semibold text-black dark:text-white leading-snug">
+                Sistemas inteligentes para multiplicar tus ingresos sin cambiar todas las horas de tu vida por dinero.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 7. SECTION 05 — CÍRCULO PRIVADO Y PRÓXIMAS ENTREGAS                 -->
+    <!-- 6. SECCIÓN DESTACADA INDEPENDIENTE: PROGRAMA DE BONO INCLUIDO       -->
     <!-- =================================================================== -->
-    <section id="circulo-privado" data-section="circulo-privado" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+    <section id="bono-nada-que-probar" data-section="bono-nada-que-probar" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light dark:border-hairline-dark">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal rounded-3xl border-2 border-black dark:border-white bg-surface-light dark:bg-surface-dark p-6 sm:p-10 lg:p-12 shadow-editorialHover relative overflow-hidden">
+          <!-- Subtle Monochrome Ambient Glow -->
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-black/[0.03] dark:bg-white/[0.04] blur-3xl"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <!-- Left 7 Cols: Program Story & Copy -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex flex-wrap items-center gap-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black px-4 py-1.5 shadow-sm">
+                <span class="font-extrabold text-[11px] tracking-[-0.04em]">MR</span>
+                <span class="opacity-40" aria-hidden="true">|</span>
+                <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold">
+                  BONO INCLUIDO: Nada que Probar (Valor: $49 USD — Hoy Gratis)
+                </span>
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-black dark:text-white">
+                Nada que Probar <span class="font-serif italic font-normal text-ink-muted dark:text-ink-darkMuted block sm:inline">— Programa completo independiente</span>
+              </h2>
+
+              <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                <p class="text-black dark:text-white font-medium">
+                  Nadie te está frenando: eres tú quien recorta sus ideas, baja sus precios y pide permiso antes de escuchar un «no». De nada sirven las mejores estrategias si sigues editando tu vida para no incomodar a nadie.
+                </p>
+                <p>
+                  Este programa independiente te enseña a separar hechos reales de críticas imaginarias para avanzar sin justificarte. Incluye el reto de 7 días, la guía rápida <em class="italic text-black dark:text-white">Nadie te está mirando tanto</em> (15 minutos por decisión), el Atlas Visual, herramientas prácticas y 4 extensiones con un experimento de 30 días.
+                </p>
+              </div>
+
+              <div class="pt-2">
+                <a
+                  href="https://payhip.com/buy?s=1&cart_links%5B%5D=SeHyb&qty%5BSeHyb%5D=1"
+                  target="_blank"
+                  rel="noopener"
+                  data-checkout-cta
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black px-6 py-3.5 text-xs sm:text-sm font-semibold transition-all shadow-sm"
+                >
+                  <span>Entrar a Más Revolucionarios por $19 USD →</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Independent Program Module Breakdown Card -->
+            <div class="lg:col-span-5 rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-darkSubtle p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline-light dark:border-hairline-dark">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted dark:text-ink-darkMuted">
+                  Programa independiente
+                </span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-ink-soft line-through">$49 USD</span>
+                  <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-black text-white dark:bg-white dark:text-black">
+                    Hoy Gratis
+                  </span>
+                </div>
+              </div>
+
+              <p class="text-xs font-semibold uppercase tracking-wider text-black dark:text-white">
+                Contenido incluido en este bono:
+              </p>
+
+              <ul class="space-y-3 text-sm text-ink-primary dark:text-ink-darkPrimary">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-neutral-200 dark:bg-neutral-800 text-black dark:text-white flex items-center justify-center shrink-0 text-xs font-bold">01</span>
+                  <span><strong>Reto de 7 días</strong> paso a paso para actuar sin pedir permiso.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-neutral-200 dark:bg-neutral-800 text-black dark:text-white flex items-center justify-center shrink-0 text-xs font-bold">02</span>
+                  <span><strong>Guía rápida: Nadie te está mirando tanto</strong> (15 minutos por decisión).</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-neutral-200 dark:bg-neutral-800 text-black dark:text-white flex items-center justify-center shrink-0 text-xs font-bold">03</span>
+                  <span><strong>Atlas Visual</strong> de claridad y desapego emocional.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-neutral-200 dark:bg-neutral-800 text-black dark:text-white flex items-center justify-center shrink-0 text-xs font-bold">04</span>
+                  <span><strong>Herramientas prácticas</strong> listas para usar en decisiones reales.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0 text-xs font-bold">05</span>
+                  <span><strong>4 extensiones + Experimento de 30 días</strong> para consolidar tu postura.</span>
+                </li>
+              </ul>
+
+              <p class="pt-3 border-t border-hairline-light dark:border-hairline-dark text-[11px] text-ink-soft dark:text-ink-darkMuted">
+                Entrega inmediata en tu pantalla de confirmación al completar tu acceso a Más Revolucionarios.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. SECTION 04 — COMPARATIVA DIRECTA Y AHORRO VITALICIO              -->
+    <!-- =================================================================== -->
+    <section id="comparativa" data-section="comparativa" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light dark:border-hairline-dark">
       <div class="max-w-5xl mx-auto">
         <!-- Patensify Asymmetric Header -->
         <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
           <div class="lg:col-span-7">
-            <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-3">
-              05 — CÍRCULO PRIVADO Y PRÓXIMAS ENTREGAS
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted dark:text-ink-darkMuted block mb-3">
+              04 — COMPARATIVA DIRECTA Y AHORRO VITALICIO
             </span>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-ink-light dark:text-white">
-              Tu biblioteca viva de ejecución y acceso anticipado.
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-black dark:text-white">
+              Por qué un pago único vitalicio supera cualquier app de resúmenes o membresía.
             </h2>
           </div>
           <div class="lg:col-span-5">
-            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
-              Al entrar hoy aseguras tu acceso completo a todo el archivo, a cada nueva entrega semanal y a lanzamientos que no salen al público.
+            <p class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+              Sin cobros recurrentes cada mes ni síntesis frías que terminas abandonando.
             </p>
           </div>
         </div>
 
-        <!-- Two-Column Sleek Editorial Layout -->
-        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-          <!-- Left Card: Lo que incluye tu entrada vitalicia -->
-          <div class="lg:col-span-6 rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 shadow-editorial flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark font-semibold mb-4">
-                Entrada vitalicia
-              </span>
-              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-ink-light dark:text-white mb-6">
-                Lo que incluye tu entrada vitalicia
-              </h3>
+        <!-- Patensify Comparison Table + Interactive Lifetime Savings Calculator -->
+        <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark overflow-hidden shadow-editorial">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px]">
+              <thead>
+                <tr class="border-b border-hairline-light dark:border-hairline-dark">
+                  <th class="py-5 px-5 sm:px-7 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-ink-darkMuted font-medium w-[22%]">
+                    Característica
+                  </th>
+                  <th class="py-5 px-5 sm:px-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-ink-darkMuted font-medium w-[37%]">
+                    Apps de resúmenes y membresías
+                  </th>
+                  <th class="py-5 px-5 sm:px-7 font-mono text-[11px] uppercase tracking-[0.12em] text-black dark:text-white font-semibold w-[41%] bg-[#F4F4F5] dark:bg-surface-darkSubtle">
+                    Más Revolucionarios ($19 USD pago único)
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline-light dark:divide-hairline-dark text-sm">
+                <!-- Row 1 -->
+                <tr>
+                  <td class="py-5 px-5 sm:px-7 align-top font-bold text-black dark:text-white">
+                    Lo que obtienes
+                  </td>
+                  <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-ink-darkMuted leading-relaxed">
+                    Resúmenes fríos y aislados sin contexto cercano
+                  </td>
+                  <td class="py-5 px-5 sm:px-7 align-top bg-[#FAFAFA] dark:bg-surface-darkSubtle/60 text-black dark:text-white leading-relaxed font-medium">
+                    Ideas de múltiples referentes conectadas para darte solo el 10 % que sí funciona en tu realidad
+                  </td>
+                </tr>
 
-              <ul class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-300">
-                <li class="flex items-start gap-3">
-                  <span class="mt-1 w-5 h-5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                  <span>
-                    <strong class="font-semibold text-ink-light dark:text-white">Acceso inmediato</strong> a todos los marcos de trabajo ya publicados para empezar hoy mismo.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="mt-1 w-5 h-5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                  <span>
-                    <strong class="font-semibold text-ink-light dark:text-white">Nuevas entregas cada semana</strong> con la profundidad práctica que no cabe en un post ni en un reel.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="mt-1 w-5 h-5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
-                  <span>
-                    <strong class="font-semibold text-ink-light dark:text-white">Todo en un solo lugar</strong>, curado desde distintas industrias con el respaldo de más de mil clientes en más de quince países que ya han validado nuestros sistemas.
-                  </span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="mt-1 w-5 h-5 rounded-full bg-burgundy text-white dark:bg-burgundy-dark flex items-center justify-center shrink-0 text-xs font-bold">✦</span>
-                  <span>
-                    <strong class="font-semibold text-ink-light dark:text-white">Acceso anticipado y material secreto</strong> a productos nuevos, herramientas privadas y pruebas internas que no salen al público general o llegan mucho tiempo después.
-                  </span>
-                </li>
-              </ul>
-            </div>
+                <!-- Row 2 -->
+                <tr>
+                  <td class="py-5 px-5 sm:px-7 align-top font-bold text-black dark:text-white">
+                    Modelo de cobro
+                  </td>
+                  <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-ink-darkMuted leading-relaxed">
+                    Pagos recurrentes cada mes aunque no abras la app
+                  </td>
+                  <td class="py-5 px-5 sm:px-7 align-top bg-[#FAFAFA] dark:bg-surface-darkSubtle/60 text-black dark:text-white leading-relaxed font-medium">
+                    Un único pago vitalicio de $19 USD sin mensualidades ni cargos ocultos
+                  </td>
+                </tr>
 
-            <div class="mt-7 pt-4 border-t border-hairline-light dark:border-hairline-dark flex items-center justify-between text-xs text-ink-soft dark:text-neutral-400">
-              <span>Lectura limpia en Substack</span>
-              <span class="font-mono text-burgundy dark:text-burgundy-dark">App o correo · Sin publicidad</span>
-            </div>
+                <!-- Row 3 -->
+                <tr>
+                  <td class="py-5 px-5 sm:px-7 align-top font-bold text-black dark:text-white">
+                    Profundidad y tiempo
+                  </td>
+                  <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-ink-darkMuted leading-relaxed">
+                    Conceptos sueltos difíciles de aterrizar
+                  </td>
+                  <td class="py-5 px-5 sm:px-7 align-top bg-[#FAFAFA] dark:bg-surface-darkSubtle/60 text-black dark:text-white leading-relaxed font-medium">
+                    Playbooks iterados de 15 minutos o menos con estructura paso a paso para ejecutar hoy
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr>
+                  <td class="py-5 px-5 sm:px-7 align-top font-bold text-black dark:text-white">
+                    Enfoque y calma mental
+                  </td>
+                  <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-ink-darkMuted leading-relaxed">
+                    Más ruido e información acumulada que nunca aplicas
+                  </td>
+                  <td class="py-5 px-5 sm:px-7 align-top bg-[#FAFAFA] dark:bg-surface-darkSubtle/60 text-black dark:text-white leading-relaxed font-medium">
+                    Claridad ejecutable para salir de la ansiedad diaria y enfocarte en lo que importa
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr>
+                  <td class="py-5 px-5 sm:px-7 align-top font-bold text-black dark:text-white">
+                    Beneficios extra
+                  </td>
+                  <td class="py-5 px-5 sm:px-6 align-top text-ink-muted dark:text-ink-darkMuted leading-relaxed">
+                    Ninguno fuera del catálogo básico
+                  </td>
+                  <td class="py-5 px-5 sm:px-7 align-top bg-[#FAFAFA] dark:bg-surface-darkSubtle/60 text-black dark:text-white leading-relaxed font-medium">
+                    Programa completo Nada que Probar ($49 USD) gratis + acceso anticipado y descuentos en nuevos lanzamientos
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <!-- Right Card: Próximas entregas en preparación -->
-          <div class="lg:col-span-6 rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-8 shadow-editorial flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-ink-muted dark:text-neutral-300 font-medium mb-4">
-                Calendario editorial
-              </span>
-              <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-ink-light dark:text-white mb-6">
-                Próximas entregas en preparación
-              </h3>
-
-              <div class="divide-y divide-hairline-light dark:divide-hairline-dark">
-                <!-- Item 1 -->
-                <div class="py-3.5 first:pt-0">
-                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
-                    Relaciones
+          <!-- Interactive Lifetime Savings Calculator Widget (Default 2 Years) -->
+          <div class="p-6 sm:p-8 bg-surface-subtle dark:bg-surface-darkSubtle border-t border-hairline-light dark:border-hairline-dark">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-3 max-w-xl">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-[#F4F4F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15 text-black dark:text-white font-semibold">
+                    Calculadora de ahorro vitalicio
                   </span>
-                  <p class="text-sm sm:text-[15px] font-bold text-ink-light dark:text-white leading-snug">
-                    El arte de poner límites claros sin culpa y sin romper vínculos importantes
-                  </p>
+                  <div class="inline-flex items-center rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-0.5" role="group" aria-label="Seleccionar horizonte de años">
+                    <button type="button" data-years="1" class="savings-btn px-3.5 py-1 rounded-full text-xs font-semibold text-ink-muted dark:text-ink-darkMuted hover:text-black dark:hover:text-white transition-all">1 año</button>
+                    <button type="button" data-years="2" class="savings-btn px-3.5 py-1 rounded-full text-xs font-semibold bg-black text-white dark:bg-white dark:text-black transition-all">2 años</button>
+                    <button type="button" data-years="3" class="savings-btn px-3.5 py-1 rounded-full text-xs font-semibold text-ink-muted dark:text-ink-darkMuted hover:text-black dark:hover:text-white transition-all">3 años</button>
+                  </div>
                 </div>
-
-                <!-- Item 2 -->
-                <div class="py-3.5">
-                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
-                    Tiempo
-                  </span>
-                  <p class="text-sm sm:text-[15px] font-bold text-ink-light dark:text-white leading-snug">
-                    Arquitectura de energía y enfoque para producir en horas lo que otros tardan semanas
-                  </p>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="py-3.5">
-                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
-                    Habilidades
-                  </span>
-                  <p class="text-sm sm:text-[15px] font-bold text-ink-light dark:text-white leading-snug">
-                    Presencia, comunicación y liderazgo práctico para proyectar valor real
-                  </p>
-                </div>
-
-                <!-- Item 4 -->
-                <div class="py-3.5 last:pb-0">
-                  <span class="inline-block font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark mb-1.5">
-                    Dinero
-                  </span>
-                  <p class="text-sm sm:text-[15px] font-bold text-ink-light dark:text-white leading-snug">
-                    Sistemas de ofertas y activos digitales que trabajan mientras recuperas el tiempo de tu vida
-                  </p>
-                </div>
+                <p id="savingsSummaryText" class="text-sm sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Apps de resúmenes o membresías ($15 USD/mes durante 2 años) = <span class="font-semibold text-black dark:text-white line-through">$360 USD</span> frente a <strong class="font-semibold text-black dark:text-white">Más Revolucionarios (Pago único de por vida) = $19 USD</strong>.
+                </p>
               </div>
-            </div>
 
-            <div class="mt-7 pt-4 border-t border-hairline-light dark:border-hairline-dark flex items-center justify-between text-xs text-ink-soft dark:text-neutral-400">
-              <span>Nuevas piezas cada semana</span>
-              <span>Incluidas sin costo extra</span>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
+                <div class="rounded-2xl border border-black/25 dark:border-white/25 bg-surface-light dark:bg-surface-dark px-5 py-3.5">
+                  <p id="savingsBadgeText" class="text-xl sm:text-2xl font-extrabold tracking-tight text-black dark:text-white">
+                    Ahorras $341 USD en 2 años
+                  </p>
+                  <p class="text-[11px] text-ink-soft dark:text-ink-darkMuted mt-0.5">
+                    Sin perder jamás el acceso al catálogo.
+                  </p>
+                </div>
+
+                <a
+                  href="https://payhip.com/buy?s=1&cart_links%5B%5D=SeHyb&qty%5BSeHyb%5D=1"
+                  target="_blank"
+                  rel="noopener"
+                  data-checkout-cta
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black px-6 py-3.5 text-xs sm:text-sm font-semibold transition-all shadow-sm"
+                >
+                  <span>Entrar por $19 USD →</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. SECTION 05 — TU ENTRADA VITALICIA INCLUYE TODO ESTO              -->
+    <!-- =================================================================== -->
+    <section id="entrada-vitalicia" data-section="entrada-vitalicia" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light dark:border-hairline-dark">
+      <div class="max-w-5xl mx-auto">
+        <!-- Patensify Asymmetric Header -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted dark:text-ink-darkMuted block mb-3">
+              05 — TU ENTRADA VITALICIA INCLUYE TODO ESTO
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-black dark:text-white">
+              Tu entrada vitalicia incluye todo esto
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm sm:text-base font-semibold leading-relaxed text-black dark:text-white">
+              Asegura tu lugar hoy antes de que el precio suba a $29 USD o más:
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Included Deliverables Card -->
+        <div class="reveal rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-6 sm:p-10 shadow-editorial mb-8">
+          <ul class="space-y-5 text-sm sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-neutral-200 dark:bg-neutral-800 text-black dark:text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <span>
+                <strong class="font-semibold text-black dark:text-white">Acceso inmediato a toda la biblioteca:</strong> Todas las guías ya publicadas disponibles desde el primer día para leer en Substack (app o correo, cero publicidad ni distracciones).
+              </span>
+            </li>
+
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-neutral-200 dark:bg-neutral-800 text-black dark:text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <span>
+                <strong class="font-semibold text-black dark:text-white">Nuevas entregas cada semana:</strong> Playbooks prácticos de 15 minutos o menos con perspectivas cruzadas de múltiples disciplinas, incluidos sin costo extra para siempre.
+              </span>
+            </li>
+
+            <li class="flex items-start gap-3.5 rounded-2xl border border-black/25 dark:border-white/25 bg-surface-subtle dark:bg-surface-darkSubtle p-4 -mx-2 sm:mx-0">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <span>
+                <strong class="font-semibold text-black dark:text-white">BONO INDEPENDIENTE INCLUIDO — Programa "Nada que Probar" (Valor: $49 USD):</strong> Acceso gratuito e inmediato al programa completo con el reto de 7 días, la guía <em>Nadie te está mirando tanto</em>, Atlas Visual, herramientas y 4 extensiones con experimento de 30 días.
+              </span>
+            </li>
+
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 w-6 h-6 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0 text-xs font-bold">✦</span>
+              <span>
+                <strong class="font-semibold text-black dark:text-white">Acceso anticipado y descuentos exclusivos:</strong> Cada vez que salgan nuevas guías, herramientas o programas, entras antes que el público general y con precios preferenciales reservados solo para miembros de MR.
+              </span>
+            </li>
+          </ul>
+        </div>
 
         <!-- Pricing Callout Box -->
-        <div class="reveal rounded-3xl border-2 border-burgundy/30 dark:border-burgundy-dark/45 bg-surface-light dark:bg-surface-dark p-7 sm:p-10 shadow-editorialHover relative overflow-hidden">
-          <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-burgundy/10 dark:bg-burgundy-dark/15 blur-3xl"></div>
+        <div class="reveal rounded-3xl border-2 border-black dark:border-white bg-surface-light dark:bg-surface-dark p-7 sm:p-10 shadow-editorialHover relative overflow-hidden">
+          <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-black/[0.03] dark:bg-white/[0.04] blur-3xl"></div>
 
           <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-3">
-              <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-burgundy dark:bg-burgundy-dark"></span>
-                Retorno inmediato
-              </span>
-              <p class="text-lg sm:text-xl font-semibold leading-relaxed text-ink-light dark:text-white">
-                Basta con aplicar un solo marco de trabajo para destrabar una decisión, recuperar horas de tu semana o mejorar tus ingresos y pagar varias veces el valor de tu entrada.
+              <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-[#F4F4F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15 text-black dark:text-white font-semibold">
+                <span class="font-sans font-extrabold tracking-[-0.04em]">MR</span>
+                <span class="opacity-40" aria-hidden="true">·</span>
+                <span>Retorno inmediato</span>
+              </div>
+              <p class="text-lg sm:text-xl font-semibold leading-relaxed text-black dark:text-white">
+                Retorno inmediato: Basta con aplicar un solo playbook para destrabar una decisión importante, recuperar horas de tu semana o mejorar tu claridad y pagar varias veces el valor de tu entrada.
               </p>
-              <p class="text-xs sm:text-sm text-ink-muted dark:text-neutral-400">
+              <p class="text-xs sm:text-sm text-ink-muted dark:text-ink-darkMuted">
                 Activación personal en menos de 24 horas tras completar tu pago seguro en Payhip.
               </p>
             </div>
 
             <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-center lg:border-l lg:border-hairline-light dark:lg:border-hairline-dark lg:pl-8">
-              <div class="flex items-baseline gap-3">
-                <span class="text-4xl sm:text-5xl font-extrabold tracking-tight text-ink-light dark:text-white">
-                  $19 USD
-                </span>
-                <span class="text-base text-ink-soft dark:text-neutral-500 line-through">
-                  $29 USD
+              <p class="text-xs sm:text-sm font-mono uppercase tracking-[0.1em] text-ink-soft dark:text-ink-darkMuted">
+                Precio normal <span class="line-through">$29 USD+</span>
+              </p>
+              <div class="flex items-baseline gap-2.5 mt-1">
+                <span class="text-4xl sm:text-5xl font-extrabold tracking-tight text-black dark:text-white">
+                  Hoy $19 USD
                 </span>
               </div>
-              <p class="text-xs sm:text-sm font-medium text-ink-muted dark:text-neutral-400 mt-1">
-                Pago único vitalicio · Próximamente $29 USD
+              <p class="text-xs sm:text-sm font-medium text-ink-muted dark:text-ink-darkMuted mt-1.5 lg:text-right">
+                Pago único vitalicio · Puede subir a $29 USD o más en cualquier momento
               </p>
 
               <a
@@ -1009,10 +1103,9 @@
                 target="_blank"
                 rel="noopener"
                 data-checkout-cta
-                class="mt-5 w-full lg:w-auto group inline-flex items-center justify-center gap-2.5 rounded-full bg-burgundy hover:bg-burgundy-deep dark:bg-white dark:hover:bg-burgundy-dark text-white dark:text-ink-light dark:hover:text-white px-7 py-4 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial"
+                class="mt-5 w-full lg:w-auto group inline-flex items-center justify-center gap-2 rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black px-7 py-4 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial"
               >
-                <span>Entrar a Más Revolucionarios por $19 USD</span>
-                <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                <span>Entrar a Más Revolucionarios por $19 USD →</span>
               </a>
             </div>
           </div>
@@ -1021,167 +1114,161 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 8. SECTION 06 — TÚ ELIGES CÓMO AVANZAR + FAQ + FOOTER               -->
+    <!-- 9. SECTION 06 — PREGUNTAS FRECUENTES                                -->
     <!-- =================================================================== -->
-    <section id="eleccion-final" data-section="eleccion-final" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light/70 dark:border-hairline-dark/70">
+    <section id="preguntas" data-section="preguntas" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-hairline-light dark:border-hairline-dark">
       <div class="max-w-4xl mx-auto">
-        <!-- Centered Patensify Final Conversion Card -->
-        <div class="reveal relative rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark p-8 sm:p-14 text-center shadow-editorial overflow-hidden">
-          <div class="max-w-2xl mx-auto">
-            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-burgundy dark:text-burgundy-dark block mb-4">
-              06 — DECISIÓN FINAL
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted dark:text-ink-darkMuted block mb-2">
+              06 — PREGUNTAS FRECUENTES
             </span>
-            <h2 class="text-3xl sm:text-4xl md:text-[44px] font-bold tracking-[-0.025em] leading-[1.1] text-ink-light dark:text-white">
-              Tú eliges cómo avanzar.
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-black dark:text-white">
+              Preguntas frecuentes
             </h2>
-            <p class="mt-5 text-[15px] sm:text-base leading-relaxed text-ink-muted dark:text-neutral-400">
-              Puedes seguir guardando reels de sesenta segundos, acumulando consejos sueltos y sintiendo ese bloqueo cada vez que intentas dar el siguiente paso. O puedes entrar hoy a Más Revolucionarios por $19 USD, tener lo mejor de cada mundo en un solo lugar cada semana y empezar a aplicar sistemas sencillos y prácticos para construir la <span class="font-serif italic text-[1.12em] text-burgundy dark:text-burgundy-dark">visión de vida</span> que deseas tener.
-            </p>
-            <div class="mt-8">
-              <a
-                href="https://payhip.com/buy?s=1&cart_links%5B%5D=SeHyb&qty%5BSeHyb%5D=1"
-                target="_blank"
-                rel="noopener"
-                data-checkout-cta
-                class="group inline-flex items-center justify-center gap-2 rounded-full bg-burgundy hover:bg-burgundy-deep dark:bg-white dark:hover:bg-burgundy-dark text-white dark:text-ink-light dark:hover:text-white px-8 py-4 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial hover:shadow-editorialHover"
-              >
-                <span>Entrar ahora a Más Revolucionarios ($19 USD)</span>
-                <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
-              </a>
+          </div>
+          <p class="text-sm text-ink-muted dark:text-ink-darkMuted">
+            Respuestas claras antes de entrar. Sin letras pequeñas ni cargos ocultos.
+          </p>
+        </div>
+
+        <div id="faqList" class="reveal divide-y divide-hairline-light dark:divide-hairline-dark border-t border-b border-hairline-light dark:border-hairline-dark">
+          <!-- FAQ 1 -->
+          <div class="faq-item" data-open="true">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-black dark:text-white">
+                ¿Qué es exactamente Más Revolucionarios?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-black dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Es una biblioteca editorial privada respaldada por MASINNOVACIONES donde recibes cada semana playbooks prácticos de 15 minutos o menos que conectan ideas clave de distintos referentes y disciplinas sobre arquitectura de decisiones, liderazgo personal, tiempo, relaciones y economía personal para que los apliques ese mismo día.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-black dark:text-white">
+                ¿De verdad es un pago único de por vida o una suscripción mensual?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-black dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Es un pago único vitalicio de $19 USD. No guardamos tu tarjeta para cobros recurrentes ni te pedimos mensualidades ocultas. Pagas una sola vez hoy y conservas tu acceso para siempre, incluso cuando el precio suba a $29 USD o más.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-black dark:text-white">
+                ¿Cómo y cuándo recibo mi acceso y el programa bono "Nada que Probar"?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-black dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Al completar tu pago seguro en Payhip recibes de inmediato el enlace directo al programa completo Nada que Probar (valorado en $49 USD), y en menos de 24 horas activamos tu invitación privada en Substack para que leas toda la biblioteca desde tu correo o la app.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-black dark:text-white">
+                ¿En qué se diferencia de una app de resúmenes o de seguir cuentas sueltas en redes?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-black dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Las redes te llenan de fragmentos desconectados que alimentan la ansiedad y el ruido diario; las apps de resúmenes te entregan textos fríos sin contexto. Aquí recibes distintas perspectivas unidas en un solo sistema probado —separando el 10 % que sí sirve del 90 % que solo suena bonito— dentro de un playbook limpio de 15 minutos o menos listo para ejecutar hoy.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-black dark:text-white">
+                ¿Qué ventajas extra tengo en los nuevos lanzamientos de la marca?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-black dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Como miembro activo de Más Revolucionarios, obtienes acceso anticipado cada vez que sale una nueva guía, herramienta o programa de ejecución, además de precios preferenciales y descuentos exclusivos que nunca salen al público general.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="text-base sm:text-lg font-semibold text-black dark:text-white">
+                ¿Por qué el precio subirá de $19 USD a $29 USD o más?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-black dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
+                  Porque cada semana se suman nuevos playbooks y el valor acumulado de la biblioteca crece de forma constante. El precio de $19 USD es una tarifa de entrada temprana que puede actualizarse a $29 USD o más en cualquier momento sin previo aviso.
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Clean FAQ Accordion -->
-        <div id="preguntas" class="reveal mt-20 sm:mt-24">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span class="font-mono text-xs uppercase tracking-[0.14em] text-burgundy dark:text-burgundy-dark block mb-2">
-                Preguntas frecuentes
-              </span>
-              <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink-light dark:text-white">
-                Respuestas claras antes de entrar
-              </h3>
-            </div>
-            <p class="text-sm text-ink-muted dark:text-neutral-400">
-              Sin letras pequeñas ni cargos ocultos.
-            </p>
-          </div>
-
-          <div id="faqList" class="divide-y divide-hairline-light dark:divide-hairline-dark border-t border-b border-hairline-light dark:border-hairline-dark">
-            <!-- FAQ 1 -->
-            <div class="faq-item" data-open="true">
-              <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
-                  ¿Qué es exactamente Más Revolucionarios?
-                </span>
-                <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
-                    Es una biblioteca editorial privada respaldada por MASINNOVACIONES donde cada semana bajamos los aprendizajes más efectivos de distintas industrias a marcos prácticos de quince minutos sobre dinero, tiempo, habilidades, decisiones y relaciones para que los apliques ese mismo día.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- FAQ 2 -->
-            <div class="faq-item" data-open="false">
-              <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
-                  ¿Es una suscripción mensual o un pago único?
-                </span>
-                <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
-                    Es un único pago de $19 USD con acceso vitalicio. No existen mensualidades, ni renovaciones automáticas, ni cobros sorpresa por algo que no abres. Entras hoy y conservas tu acceso para siempre.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- FAQ 3 -->
-            <div class="faq-item" data-open="false">
-              <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
-                  ¿En qué se diferencia de una app de resúmenes de libros?
-                </span>
-                <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
-                    Las apps genéricas producen síntesis frías y desactualizadas de libros antiguos para mantenerte pagando cada mes. Aquí compartimos únicamente lo que nos funciona hoy y vemos funcionar en la vida real, escrito de manera cercana y contextualizada para que resuelvas lo que necesitas y disfrutes el tiempo de tu vida.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- FAQ 4 -->
-            <div class="faq-item" data-open="false">
-              <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
-                  ¿Cómo y cuándo recibo mi acceso después de pagar?
-                </span>
-                <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
-                    Apenas completas tu pago en Payhip ves el enlace directo hacia nuestra publicación privada en Substack. Activamos cada cuenta de manera manual para que tu correo quede registrado sin fallas, así que en menos de 24 horas tendrás acceso completo para leer desde la app de Substack o directo en tu correo sin publicidad.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- FAQ 5 -->
-            <div class="faq-item" data-open="false">
-              <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
-                  ¿Qué son los productos nuevos y secretos con acceso anticipado?
-                </span>
-                <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
-                    Cuando creamos nuevas guías prácticas, herramientas internas o lanzamientos en MASINNOVACIONES, los miembros de Más Revolucionarios reciben acceso antes que nadie. También compartimos materiales reservados que nunca salen al público abierto o que se publican mucho tiempo después.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- FAQ 6 -->
-            <div class="faq-item" data-open="false">
-              <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left focus:outline-none">
-                <span class="text-base sm:text-lg font-semibold text-ink-light dark:text-white">
-                  ¿Por qué el precio subirá de $19 USD a $29 USD?
-                </span>
-                <svg class="faq-chevron w-4 h-4 text-ink-soft shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              <div class="faq-content">
-                <div class="faq-inner">
-                  <p class="pb-5 pr-6 text-sm sm:text-[15px] leading-relaxed text-ink-muted dark:text-neutral-400">
-                    Porque el catálogo suma nuevas entregas cada semana junto con materiales reservados para miembros. Entrar hoy asegura tu tarifa única de $19 USD antes de que suba a $29 USD para nuevos ingresos.
-                  </p>
-                </div>
-              </div>
-            </div>
+        <!-- Bottom Conversion Strip after FAQ -->
+        <div class="reveal mt-14 rounded-3xl border border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-dark p-7 sm:p-10 text-center shadow-editorial">
+          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted dark:text-ink-darkMuted mb-2">
+            ACCESO VITALICIO · PAGO ÚNICO DE $19 USD
+          </p>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-black dark:text-white">
+            Asegura tu acceso hoy más el bono Nada que Probar ($49 USD) gratis
+          </h3>
+          <p class="mt-2.5 text-sm text-ink-muted dark:text-ink-darkMuted">
+            Puede subir a $29 USD o más en cualquier momento sin previo aviso.
+          </p>
+          <div class="mt-6">
+            <a
+              href="https://payhip.com/buy?s=1&cart_links%5B%5D=SeHyb&qty%5BSeHyb%5D=1"
+              target="_blank"
+              rel="noopener"
+              data-checkout-cta
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black px-8 py-4 text-sm sm:text-base font-semibold transition-all duration-200 shadow-editorial"
+            >
+              <span>Entrar a Más Revolucionarios por $19 USD →</span>
+            </a>
           </div>
         </div>
       </div>
@@ -1189,57 +1276,65 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- 9. MINIMAL 3-COLUMN FOOTER + FULL-WIDTH WATERMARK WORDMARK            -->
+  <!-- 10. MINIMAL 3-COLUMN FOOTER + CLEAN TYPOGRAPHIC BRAND (NO CIRCLE)     -->
   <!-- ===================================================================== -->
-  <footer class="border-t border-hairline-light dark:border-hairline-dark pt-16 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
+  <footer class="border-t border-hairline-light dark:border-hairline-dark pt-16 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden bg-surface-warm dark:bg-canvas-dark">
     <div class="max-w-5xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14">
-        <!-- Column 1: Brand -->
+        <!-- Column 1: Clean Typographic MR Letters (No Circle) + MÁS REVOLUCIONARIOS -->
         <div class="md:col-span-5">
-          <p class="brand-wordmark text-sm text-ink-light dark:text-white">
-            MÁS REVOLUCIONARIOS
+          <div class="flex items-center gap-2.5">
+            <span class="font-extrabold text-xl tracking-[-0.05em] text-black dark:text-white leading-none select-none">
+              MR
+            </span>
+            <span class="h-4 w-px bg-neutral-300 dark:bg-neutral-700 shrink-0" aria-hidden="true"></span>
+            <span class="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-black dark:text-white">
+              MÁS REVOLUCIONARIOS
+            </span>
+          </div>
+
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted dark:text-ink-darkMuted mt-3">
+            Acceso Vitalicio · Pago Único de $19 USD
           </p>
-          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-burgundy dark:text-burgundy-dark mt-1">
-            Acceso Vitalicio · Pago Único
-          </p>
-          <p class="mt-4 text-sm leading-relaxed text-ink-muted dark:text-neutral-400 max-w-xs">
-            Marcos prácticos de múltiples industrias para construir la visión de vida que deseas tener.
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted dark:text-ink-darkMuted max-w-xs">
+            Playbooks de 15 minutos o menos con ideas cruzadas de referentes de distintas industrias, respaldado por MASINNOVACIONES.
           </p>
         </div>
 
         <!-- Column 2: Navigation -->
         <div class="md:col-span-4">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft dark:text-neutral-500 mb-4">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft dark:text-ink-darkMuted mb-4">
             Secciones
           </p>
-          <ul class="space-y-2.5 text-sm text-ink-muted dark:text-neutral-400">
-            <li><a href="#el-problema" class="hover:text-ink-light dark:hover:text-white transition-colors">El problema</a></li>
-            <li><a href="#diferencia-real" class="hover:text-ink-light dark:hover:text-white transition-colors">Diferencia real</a></li>
-            <li><a href="#cinco-areas" class="hover:text-ink-light dark:hover:text-white transition-colors">Las 5 áreas</a></li>
-            <li><a href="#archivo" class="hover:text-ink-light dark:hover:text-white transition-colors">Archivo disponible hoy</a></li>
-            <li><a href="#circulo-privado" class="hover:text-ink-light dark:hover:text-white transition-colors">Círculo privado</a></li>
-            <li><a href="#preguntas" class="hover:text-ink-light dark:hover:text-white transition-colors">Preguntas frecuentes</a></li>
+          <ul class="space-y-2.5 text-sm text-ink-muted dark:text-ink-darkMuted">
+            <li><a href="#el-freno" class="hover:text-black dark:hover:text-white transition-colors">01 · El freno real</a></li>
+            <li><a href="#cinco-areas" class="hover:text-black dark:hover:text-white transition-colors">02 · Las 5 áreas de aplicación</a></li>
+            <li><a href="#archivo" class="hover:text-black dark:hover:text-white transition-colors">03 · Archivo disponible hoy</a></li>
+            <li><a href="#bono-nada-que-probar" class="hover:text-black dark:hover:text-white transition-colors">Bono: Nada que Probar ($49 USD)</a></li>
+            <li><a href="#comparativa" class="hover:text-black dark:hover:text-white transition-colors">04 · Comparativa y ahorro</a></li>
+            <li><a href="#entrada-vitalicia" class="hover:text-black dark:hover:text-white transition-colors">05 · Entrada vitalicia</a></li>
+            <li><a href="#preguntas" class="hover:text-black dark:hover:text-white transition-colors">06 · Preguntas frecuentes</a></li>
           </ul>
         </div>
 
         <!-- Column 3: MASINNOVACIONES & Direct Access -->
         <div class="md:col-span-3">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft dark:text-neutral-500 mb-4">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft dark:text-ink-darkMuted mb-4">
             MASINNOVACIONES
           </p>
-          <ul class="space-y-2.5 text-sm text-ink-muted dark:text-neutral-400">
+          <ul class="space-y-2.5 text-sm text-ink-muted dark:text-ink-darkMuted">
             <li>
-              <a href="https://instagram.com/masinnovaciones" target="_blank" rel="noopener" class="hover:text-ink-light dark:hover:text-white transition-colors">
+              <a href="https://instagram.com/masinnovaciones" target="_blank" rel="noopener" class="hover:text-black dark:hover:text-white transition-colors">
                 Instagram (@masinnovaciones)
               </a>
             </li>
             <li>
-              <a href="https://www.threads.net/@masinnovaciones" target="_blank" rel="noopener" class="hover:text-ink-light dark:hover:text-white transition-colors">
+              <a href="https://www.threads.net/@masinnovaciones" target="_blank" rel="noopener" class="hover:text-black dark:hover:text-white transition-colors">
                 Threads
               </a>
             </li>
             <li>
-              <a href="https://revolucionario.substack.com" target="_blank" rel="noopener" class="hover:text-ink-light dark:hover:text-white transition-colors">
+              <a href="https://revolucionario.substack.com" target="_blank" rel="noopener" class="hover:text-black dark:hover:text-white transition-colors">
                 Substack privado
               </a>
             </li>
@@ -1249,7 +1344,7 @@
                 target="_blank"
                 rel="noopener"
                 data-checkout-cta
-                class="font-semibold text-burgundy dark:text-burgundy-dark hover:underline underline-offset-4"
+                class="font-semibold text-black dark:text-white hover:underline underline-offset-4"
               >
                 Entrar por $19 USD →
               </a>
@@ -1259,15 +1354,15 @@
       </div>
 
       <!-- Copyright Strip -->
-      <div class="pt-6 border-t border-hairline-light/80 dark:border-hairline-dark/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-soft dark:text-neutral-500">
+      <div class="pt-6 border-t border-hairline-light dark:border-hairline-dark flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-soft dark:text-ink-darkMuted">
         <p>© 2026 Más Revolucionarios · Por MASINNOVACIONES</p>
         <p>Pago único vitalicio · Sin suscripciones mensuales.</p>
       </div>
     </div>
 
-    <!-- Patensify Signature Giant Subtle Full-Width Watermark Wordmark -->
-    <div class="mt-10 sm:mt-14 select-none pointer-events-none text-center overflow-hidden" aria-hidden="true">
-      <p class="font-extrabold uppercase tracking-[0.06em] leading-[0.88] text-[7.3vw] whitespace-nowrap text-ink-light/[0.045] dark:text-white/[0.055]">
+    <!-- Subtle Full-Width Typographic Watermark -->
+    <div class="mt-10 sm:mt-14 select-none pointer-events-none flex justify-center overflow-hidden" aria-hidden="true">
+      <p class="text-[clamp(1.75rem,7.2vw,6.25rem)] font-extrabold tracking-[0.14em] uppercase leading-none text-black/[0.045] dark:text-white/[0.05] whitespace-nowrap">
         MÁS REVOLUCIONARIOS
       </p>
     </div>
@@ -1282,11 +1377,11 @@
   >
     <div class="pointer-events-auto max-w-md mx-auto rounded-2xl border border-hairline-light dark:border-hairline-dark bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md px-4 py-3 shadow-xl flex items-center justify-between gap-3">
       <div class="min-w-0">
-        <p class="text-xs font-bold text-ink-light dark:text-white truncate">
-          $19 USD · Pago único
+        <p class="text-xs font-bold text-black dark:text-white truncate">
+          Hoy $19 USD · Pago único
         </p>
-        <p class="text-[11px] text-ink-muted dark:text-neutral-400 truncate">
-          Acceso vitalicio · Sube a $29 USD
+        <p class="text-[11px] text-ink-muted dark:text-ink-darkMuted truncate">
+          + Bono Nada que Probar ($49) gratis
         </p>
       </div>
       <a
@@ -1294,7 +1389,7 @@
         target="_blank"
         rel="noopener"
         data-checkout-cta
-        class="shrink-0 inline-flex items-center justify-center rounded-full bg-burgundy hover:bg-burgundy-deep dark:bg-white dark:text-ink-light text-white px-5 py-2.5 text-xs font-semibold transition-colors"
+        class="shrink-0 inline-flex items-center justify-center rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black px-5 py-2.5 text-xs font-semibold transition-colors"
       >
         Entrar ahora →
       </a>
@@ -1306,9 +1401,9 @@
     id="checkoutToast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 rounded-full bg-ink-light dark:bg-white text-white dark:text-ink-light px-5 py-2.5 text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2"
+    class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 rounded-full bg-black text-white dark:bg-white dark:text-black border border-black/15 dark:border-white/15 px-5 py-2.5 text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2"
   >
-    <span class="w-2 h-2 rounded-full bg-burgundy dark:bg-burgundy-dark"></span>
+    <span class="w-2 h-2 rounded-full bg-white dark:bg-black"></span>
     <span>Abriendo checkout seguro de Payhip...</span>
   </div>
 
@@ -1320,7 +1415,7 @@
       "use strict";
 
       /* =====================================================================
-       * 1. DIRECT PAYHIP CHECKOUT URL & TOAST FEEDBACK
+       * 1. LOCKED PAYHIP CHECKOUT URL & TOAST FEEDBACK
        * ===================================================================== */
       const CHECKOUT_URL = "https://payhip.com/buy?s=1&cart_links%5B%5D=SeHyb&qty%5BSeHyb%5D=1";
       const checkoutToastEl = document.getElementById("checkoutToast");
@@ -1356,7 +1451,6 @@
       const dotCtx = dotCanvas ? dotCanvas.getContext("2d") : null;
       let pointerPos = { x: -9999, y: -9999 };
 
-      // 5x7 Pixel glyphs for "+1,000"
       const dotGlyphs = {
         "+": [
           "00000",
@@ -1417,7 +1511,7 @@
       const wordCols = wordMatrix[0].length;
 
       /* =====================================================================
-       * 3. LIGHT / DARK THEME TOGGLE (LIGHT MODE DEFAULT)
+       * 3. LIGHT / DARK THEME TOGGLE (LIGHT MODE #FAF9F6 DEFAULT ON LOAD)
        * ===================================================================== */
       const htmlEl = document.documentElement;
       const themeToggle = document.getElementById("themeToggle");
@@ -1428,20 +1522,11 @@
         } else {
           htmlEl.classList.remove("dark");
         }
-        try {
-          localStorage.setItem("mr_theme", mode);
-        } catch (err) {
-          // Ignorar restricciones de almacenamiento en iframes
-        }
         drawDotMatrix();
       }
 
-      try {
-        const savedTheme = localStorage.getItem("mr_theme");
-        applyTheme(savedTheme === "dark" ? "dark" : "light");
-      } catch (err) {
-        applyTheme("light");
-      }
+      // Light mode (#FFFFFF) is always the initial default view on page load
+      applyTheme("light");
 
       if (themeToggle) {
         themeToggle.addEventListener("click", function () {
@@ -1494,7 +1579,6 @@
         const offsetX = (width - (cols - 1) * spacing) / 2;
         const offsetY = (height - (rows - 1) * spacing) / 2;
 
-        // Center "+1,000" glyph grid
         const startCol = Math.floor((cols - wordCols) / 2);
         const startRow = Math.floor((rows - wordRows) / 2);
 
@@ -1526,16 +1610,16 @@
             if (isGlyphDot) {
               const seed = (r * 17 + c * 31) % 10;
               if (seed < 3 || hoverBoost > 0.25) {
-                dotCtx.fillStyle = isDark ? "rgba(184, 59, 77, 0.55)" : "rgba(110, 20, 35, 0.34)";
+                dotCtx.fillStyle = isDark ? "rgba(255, 255, 255, 0.72)" : "rgba(0, 0, 0, 0.55)";
               } else {
-                dotCtx.fillStyle = isDark ? "rgba(255, 255, 255, 0.16)" : "rgba(17, 17, 17, 0.14)";
+                dotCtx.fillStyle = isDark ? "rgba(255, 255, 255, 0.20)" : "rgba(0, 0, 0, 0.16)";
               }
             } else if (hoverBoost > 0.05) {
               dotCtx.fillStyle = isDark
-                ? "rgba(184, 59, 77," + (0.12 + hoverBoost * 0.45).toFixed(2) + ")"
-                : "rgba(110, 20, 35," + (0.08 + hoverBoost * 0.32).toFixed(2) + ")";
+                ? "rgba(255, 255, 255," + (0.14 + hoverBoost * 0.45).toFixed(2) + ")"
+                : "rgba(0, 0, 0," + (0.10 + hoverBoost * 0.35).toFixed(2) + ")";
             } else {
-              dotCtx.fillStyle = isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(17, 17, 17, 0.065)";
+              dotCtx.fillStyle = isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(0, 0, 0, 0.065)";
             }
 
             dotCtx.fill();
@@ -1570,78 +1654,33 @@
       window.addEventListener("resize", resizeDotCanvas);
 
       /* =====================================================================
-       * 5. INTERACTIVE LIFETIME SAVINGS CALCULATOR (SECTION 02)
-       * ===================================================================== */
-      const savingsBtns = document.querySelectorAll(".savings-btn");
-      const savingsSummaryText = document.getElementById("savingsSummaryText");
-      const savingsBadgeText = document.getElementById("savingsBadgeText");
-
-      function updateSavingsCalculator(years) {
-        const monthlyAppPrice = 15; // $15/mes -> $180 / $360 / $540 USD
-        const totalRecurring = monthlyAppPrice * 12 * years;
-        const mrLifetime = 19;
-        const netSavings = totalRecurring - mrLifetime;
-        const yearPhrase = years === 1 ? "1 año" : years + " años";
-
-        if (savingsSummaryText) {
-          savingsSummaryText.innerHTML =
-            'Apps de resúmenes o membresías ($15 USD/mes durante ' +
-            yearPhrase +
-            ') suman <span class="font-semibold text-ink-light dark:text-white line-through">$' +
-            totalRecurring +
-            ' USD</span> frente a <strong class="font-semibold text-burgundy dark:text-burgundy-dark">Más Revolucionarios ($19 USD pago único de por vida)</strong>.';
-        }
-
-        if (savingsBadgeText) {
-          savingsBadgeText.textContent = "Ahorras $" + netSavings + " USD en " + yearPhrase;
-        }
-
-        savingsBtns.forEach(function (btn) {
-          const btnYear = Number(btn.getAttribute("data-years"));
-          if (btnYear === years) {
-            btn.classList.add("bg-ink-light", "text-white", "dark:bg-white", "dark:text-ink-light");
-            btn.classList.remove("text-ink-muted", "dark:text-neutral-400");
-          } else {
-            btn.classList.remove("bg-ink-light", "text-white", "dark:bg-white", "dark:text-ink-light");
-            btn.classList.add("text-ink-muted", "dark:text-neutral-400");
-          }
-        });
-      }
-
-      savingsBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          updateSavingsCalculator(Number(btn.getAttribute("data-years")) || 2);
-        });
-      });
-
-      /* =====================================================================
-       * 6. SECTION 03 INTERACTIVE 5-AREA SELECTOR + FULL 5-CARD GRID
+       * 5. SECTION 02 INTERACTIVE 5-AREA SELECTOR + FULL 5-CARD GRID
        * ===================================================================== */
       const fiveAreasData = [
         {
           code: "01",
-          title: "Dinero",
-          copy: "Dejas de improvisar con tus ingresos o de depender de una sola vía para generar dinero. Aprendes a estructurar ofertas rentables, crear apalancamiento real y tomar decisiones financieras con lógica."
+          title: "Arquitectura de Decisiones",
+          copy: "Dejas de bloquearte por duda o de elegir desde el estrés del momento. Te llevas filtros mentales claros para analizar cualquier escenario con cabeza fría y elegir siempre la mejor jugada."
         },
         {
           code: "02",
-          title: "Tiempo",
-          copy: "Dejas de terminar el día agotado sintiendo que no avanzaste en lo importante. Instalas sistemas simples para cortar la dispersión, proteger tu energía y enfocarte en lo que de verdad mueve tus metas."
+          title: "Tiempo y Enfoque",
+          copy: "Dejas de terminar el día agotada sintiendo que no avanzaste en lo importante. Instalas sistemas simples para blindar tu atención, cortar la dispersión y proteger tu energía."
         },
         {
           code: "03",
-          title: "Habilidades",
-          copy: "Dejas de sentirte estancado frente a un mercado cada vez más competitivo. Adquieres herramientas prácticas para dominar habilidades de alto valor como persuasión, ejecución comercial, comunicación y liderazgo."
+          title: "Liderazgo y Habilidades",
+          copy: "Dejas de sentirte estancada o en piloto automático. Desarrollas presencia, claridad mental, comunicación estratégica y ejecución para liderar tu propia vida y tus proyectos."
         },
         {
           code: "04",
-          title: "Decisiones",
-          copy: "Dejas de bloquearte por duda o de frenar tu avance por elegir desde el estrés del momento. Te llevas filtros mentales claros para analizar cualquier escenario con cabeza fría y elegir siempre la mejor jugada."
+          title: "Relaciones y Límites",
+          copy: "Dejas de ceder terreno por miedo al qué dirán o de rodearte de fricción. Aprendes dinámicas humanas reales para construir vínculos sanos, poner límites sin culpa y abrir mejores oportunidades."
         },
         {
           code: "05",
-          title: "Relaciones",
-          copy: "Dejas de ceder terreno al negociar o de rodearte de fricción. Aprendes dinámicas sociales reales para construir alianzas estratégicas, comunicar tu valor con seguridad y abrir nuevas oportunidades."
+          title: "Economía Personal y Expansión",
+          copy: "Dejas de improvisar con tus ingresos o de cambiar todo tu tiempo por dinero. Aprendes a construir libertad financiera con lógica, orden y activos inteligentes, sin fórmulas vacías."
         }
       ];
 
@@ -1657,8 +1696,8 @@
           .map(function (area, idx) {
             const isSelected = idx === activeAreaIdx;
             const classes = isSelected
-              ? "bg-burgundy text-white dark:bg-white dark:text-ink-light border-burgundy dark:border-white shadow-sm"
-              : "bg-canvas-light dark:bg-canvas-dark text-ink-muted dark:text-neutral-400 border-hairline-light dark:border-hairline-dark hover:border-burgundy/40 hover:text-ink-light dark:hover:text-white";
+              ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white shadow-sm"
+              : "bg-surface-subtle dark:bg-surface-darkSubtle text-ink-muted dark:text-ink-darkMuted border-hairline-light dark:border-hairline-dark hover:border-black/40 dark:hover:border-white/40 hover:text-black dark:hover:text-white";
             return `
               <button
                 type="button"
@@ -1677,13 +1716,13 @@
         areaSpotlightEl.innerHTML = `
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="max-w-2xl">
-              <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark font-semibold mb-3">
-                Área ${current.code} de 05
+              <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full bg-[#F4F4F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15 text-black dark:text-white font-semibold mb-3">
+                Pilar ${current.code} de 05
               </span>
-              <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink-light dark:text-white">
+              <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-black dark:text-white">
                 ${current.code} · ${current.title}
               </h3>
-              <p class="mt-3 text-sm sm:text-base leading-relaxed text-ink-muted dark:text-neutral-300">
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-ink-muted dark:text-ink-darkMuted">
                 ${current.copy}
               </p>
             </div>
@@ -1693,10 +1732,9 @@
                 target="_blank"
                 rel="noopener"
                 data-checkout-cta
-                class="inline-flex items-center gap-2 rounded-full border border-hairline-light dark:border-hairline-dark bg-surface-light dark:bg-surface-dark px-5 py-2.5 text-xs font-semibold text-ink-light dark:text-white hover:border-burgundy dark:hover:border-burgundy-dark transition-colors"
+                class="inline-flex items-center gap-2 rounded-full bg-black hover:bg-[#222222] text-white dark:bg-white dark:hover:bg-[#E5E5E5] dark:text-black px-5 py-2.5 text-xs font-semibold transition-colors shadow-sm"
               >
-                <span>Aplicar este pilar ($19 USD)</span>
-                <span aria-hidden="true">→</span>
+                <span>Aplicar este pilar ($19 USD) →</span>
               </a>
             </div>
           </div>
@@ -1706,22 +1744,22 @@
           .map(function (area, idx) {
             const isSelected = idx === activeAreaIdx;
             const borderClass = isSelected
-              ? "border-burgundy/45 dark:border-burgundy-dark/60 bg-burgundy-soft/25 dark:bg-burgundy-darkSoft/25"
-              : "border-hairline-light dark:border-hairline-dark bg-canvas-light/65 dark:bg-canvas-dark/50 hover:border-burgundy/30";
+              ? "border-black dark:border-white bg-[#F4F4F5] dark:bg-[#1A1A1A]"
+              : "border-hairline-light dark:border-hairline-dark bg-surface-subtle dark:bg-surface-darkSubtle hover:border-black/40 dark:hover:border-white/40";
             return `
               <div
                 data-area-idx="${idx}"
                 class="area-select-btn cursor-pointer rounded-2xl border p-5 transition-all duration-200 ${borderClass}"
               >
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="font-mono text-xs font-semibold text-burgundy dark:text-burgundy-dark">
+                  <span class="font-mono text-xs font-semibold text-black dark:text-white">
                     ${area.code} · ${area.title}
                   </span>
-                  <span class="text-[11px] font-mono text-ink-soft dark:text-neutral-500">
+                  <span class="text-[11px] font-mono text-ink-soft dark:text-ink-darkMuted">
                     Pilar
                   </span>
                 </div>
-                <p class="text-xs sm:text-[13.5px] leading-relaxed text-ink-muted dark:text-neutral-300">
+                <p class="text-xs sm:text-[13.5px] leading-relaxed text-ink-muted dark:text-ink-darkMuted">
                   ${area.copy}
                 </p>
               </div>
@@ -1741,42 +1779,19 @@
       renderFiveAreas();
 
       /* =====================================================================
-       * 7. SECTION 04 ARCHIVE: 6 PUBLISHED DELIVERIES + FILTERS + DRAWERS
+       * 6. SECTION 03 ARCHIVE: 5 PUBLISHED DELIVERIES (NADA QUE PROBAR REMOVED)
        * ===================================================================== */
       const archiveCategories = [
         "Todos",
-        "Dinero",
-        "Relaciones",
         "Decisiones",
         "Tiempo y Calma",
-        "Visión de vida"
+        "Visión de vida",
+        "Economía Personal"
       ];
 
       const archiveDeliveries = [
         {
           id: "del-1",
-          category: "Dinero",
-          title: "Por qué trabajar más horas ya no mueve tus ingresos (y los 3 niveles para construir riqueza real)",
-          subtitle: "Cómo funciona realmente el dinero cuando dejas de vender tus horas, sin trucos virales, sin capital millonario y sin renunciar mañana a tu fuente actual.",
-          focusPoints: [
-            "Cómo diferenciar ingresos topados por horario de sistemas con apalancamiento real.",
-            "Los 3 niveles concretos para elevar tus ingresos sin sacrificar tu salud ni tu agenda.",
-            "Un bloque práctico de una hora aplicable mañana desde tu situación actual."
-          ]
-        },
-        {
-          id: "del-2",
-          category: "Relaciones",
-          title: "NADA QUE PROBAR",
-          subtitle: "Cómo dejar de perder oportunidades por miedo a críticas que todavía no existen y aprender a sostener tu valor aunque nadie lo aplauda.",
-          focusPoints: [
-            "Cómo soltar la necesidad de aprobación externa antes de dar un paso importante.",
-            "Herramientas directas para sostener tu postura en conversaciones incómodas.",
-            "Un marco práctico para respaldar tu valor propio con calma y seguridad."
-          ]
-        },
-        {
-          id: "del-3",
           category: "Decisiones",
           title: "Cómo dejar de perder oportunidades sin que nadie te haya dicho que no",
           subtitle: "Las decisiones que tomamos anticipando el rechazo pueden costarnos más que el propio rechazo.",
@@ -1787,7 +1802,18 @@
           ]
         },
         {
-          id: "del-4",
+          id: "del-2",
+          category: "Tiempo y Calma",
+          title: "Cómo dejar de arruinar tu día por problemas que duran diez segundos",
+          subtitle: "La mayoría de las molestias desaparecen rápido. Somos nosotros quienes aprendemos a mantenerlas vivas.",
+          focusPoints: [
+            "Cómo cortar el bucle mental que convierte una molestia breve en un día perdido.",
+            "Acciones simples para proteger tu energía emocional y tu enfoque.",
+            "Un protocolo rápido para recuperar tu calma en menos de dos minutos."
+          ]
+        },
+        {
+          id: "del-3",
           category: "Visión de vida",
           title: "Cómo desperdiciar años sin darte cuenta",
           subtitle: "Intentar no quedar mal parece una decisión pequeña hasta que empiezas a sumar todo lo que dejaste de hacer.",
@@ -1798,7 +1824,7 @@
           ]
         },
         {
-          id: "del-5",
+          id: "del-4",
           category: "Decisiones",
           title: "Quieres una vida diferente, pero sigues protegiendo las condiciones que producen la que ya tienes",
           subtitle: "Una forma más útil de entender el cambio, la incertidumbre y cuándo realmente vale la pena seguir avanzando.",
@@ -1809,14 +1835,14 @@
           ]
         },
         {
-          id: "del-6",
-          category: "Tiempo y Calma",
-          title: "Cómo dejar de arruinar tu día por problemas que duran diez segundos",
-          subtitle: "La mayoría de las molestias desaparecen rápido. Somos nosotros quienes aprendemos a mantenerlas vivas.",
+          id: "del-5",
+          category: "Economía Personal",
+          title: "Por qué trabajar más horas ya no mueve tus ingresos (y los 3 niveles para construir riqueza real)",
+          subtitle: "Cómo funciona realmente la expansión financiera cuando dejas de vender tus horas, sin trucos virales, sin capital millonario y sin renunciar mañana a tu fuente actual.",
           focusPoints: [
-            "Cómo cortar el bucle mental que convierte una molestia breve en un día perdido.",
-            "Acciones simples para proteger tu energía emocional y tu enfoque.",
-            "Un protocolo rápido para recuperar tu calma en menos de dos minutos."
+            "Cómo diferenciar ingresos topados por horario de sistemas con apalancamiento real.",
+            "Los 3 niveles concretos para elevar tus ingresos sin sacrificar tu salud ni tu agenda.",
+            "Un bloque práctico de una hora aplicable mañana desde tu situación actual."
           ]
         }
       ];
@@ -1833,8 +1859,8 @@
           .map(function (cat) {
             const active = cat === selectedCategory;
             const classes = active
-              ? "bg-ink-light text-white dark:bg-white dark:text-ink-light border-ink-light dark:border-white"
-              : "bg-surface-light dark:bg-surface-dark text-ink-muted dark:text-neutral-400 border-hairline-light dark:border-hairline-dark hover:border-burgundy/50 hover:text-ink-light dark:hover:text-white";
+              ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white shadow-sm"
+              : "bg-surface-light dark:bg-surface-dark text-ink-muted dark:text-ink-darkMuted border-hairline-light dark:border-hairline-dark hover:border-black/40 dark:hover:border-white/40 hover:text-black dark:hover:text-white";
             return `
               <button
                 type="button"
@@ -1872,8 +1898,8 @@
             const focusHtml = item.focusPoints
               .map(function (pt) {
                 return `
-                  <li class="flex items-start gap-2 text-xs sm:text-[13px] text-ink-muted dark:text-neutral-300">
-                    <span class="text-burgundy dark:text-burgundy-dark mt-0.5">•</span>
+                  <li class="flex items-start gap-2 text-xs sm:text-[13px] text-ink-muted dark:text-ink-darkMuted">
+                    <span class="text-black dark:text-white mt-0.5">•</span>
                     <span>${pt}</span>
                   </li>
                 `;
@@ -1887,18 +1913,15 @@
               >
                 <div>
                   <div class="flex items-center justify-between gap-3 mb-4">
-                    <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-burgundy-soft dark:bg-burgundy-darkSoft text-burgundy dark:text-burgundy-dark font-semibold">
-                      ${item.category}
-                    </span>
-                    <span class="font-mono text-[10px] text-ink-soft dark:text-neutral-500">
-                      Lectura de 15 min
+                    <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-[#F4F4F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15 text-black dark:text-white font-semibold">
+                      ${item.category} · Lectura de 15 min o menos
                     </span>
                   </div>
 
-                  <h3 class="text-lg sm:text-xl font-bold tracking-tight leading-snug text-ink-light dark:text-white">
+                  <h3 class="text-lg sm:text-xl font-bold tracking-tight leading-snug text-black dark:text-white">
                     ${item.title}
                   </h3>
-                  <p class="mt-2.5 text-sm italic leading-relaxed text-ink-muted dark:text-neutral-400">
+                  <p class="mt-2.5 text-sm italic leading-relaxed text-ink-muted dark:text-ink-darkMuted">
                     ${item.subtitle}
                   </p>
 
@@ -1906,7 +1929,7 @@
                   <div class="article-drawer">
                     <div class="article-drawer-inner">
                       <div class="mt-4 pt-4 border-t border-hairline-light dark:border-hairline-dark">
-                        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-burgundy dark:text-burgundy-dark mb-2.5">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-black dark:text-white font-semibold mb-2.5">
                           Enfoque práctico de esta entrega
                         </p>
                         <ul class="space-y-2">
@@ -1917,11 +1940,11 @@
                   </div>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-hairline-light/80 dark:border-hairline-dark/80 flex items-center justify-between gap-3">
+                <div class="mt-6 pt-4 border-t border-hairline-light dark:border-hairline-dark flex items-center justify-between gap-3">
                   <button
                     type="button"
                     data-expand-id="${item.id}"
-                    class="toggle-focus-btn inline-flex items-center gap-1.5 text-xs font-semibold text-ink-light dark:text-neutral-200 hover:text-burgundy dark:hover:text-burgundy-dark transition-colors"
+                    class="toggle-focus-btn inline-flex items-center gap-1.5 text-xs font-semibold text-black dark:text-white hover:opacity-75 transition-opacity"
                   >
                     <span>${isExpanded ? "Cerrar enfoque" : "Ver enfoque"}</span>
                     <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1934,9 +1957,9 @@
                     target="_blank"
                     rel="noopener"
                     data-checkout-cta
-                    class="text-xs font-mono text-burgundy dark:text-burgundy-dark hover:underline underline-offset-4"
+                    class="text-xs font-mono font-semibold text-black dark:text-white hover:underline underline-offset-4"
                   >
-                    Leer entrega →
+                    Leer playbook →
                   </a>
                 </div>
               </article>
@@ -1962,6 +1985,51 @@
 
       renderArchiveFilters();
       renderArchiveCards();
+
+      /* =====================================================================
+       * 7. INTERACTIVE LIFETIME SAVINGS CALCULATOR (SECTION 04)
+       * ===================================================================== */
+      const savingsBtns = document.querySelectorAll(".savings-btn");
+      const savingsSummaryText = document.getElementById("savingsSummaryText");
+      const savingsBadgeText = document.getElementById("savingsBadgeText");
+
+      function updateSavingsCalculator(years) {
+        const monthlyAppPrice = 15; // $15/mes -> $180 / $360 / $540 USD
+        const totalRecurring = monthlyAppPrice * 12 * years;
+        const mrLifetime = 19;
+        const netSavings = totalRecurring - mrLifetime;
+        const yearPhrase = years === 1 ? "1 año" : years + " años";
+
+        if (savingsSummaryText) {
+          savingsSummaryText.innerHTML =
+            'Apps de resúmenes o membresías ($15 USD/mes durante ' +
+            yearPhrase +
+            ') = <span class="font-semibold text-black dark:text-white line-through">$' +
+            totalRecurring +
+            ' USD</span> frente a <strong class="font-semibold text-black dark:text-white">Más Revolucionarios (Pago único de por vida) = $19 USD</strong>.';
+        }
+
+        if (savingsBadgeText) {
+          savingsBadgeText.textContent = "Ahorras $" + netSavings + " USD en " + yearPhrase;
+        }
+
+        savingsBtns.forEach(function (btn) {
+          const btnYear = Number(btn.getAttribute("data-years"));
+          if (btnYear === years) {
+            btn.classList.add("bg-black", "text-white", "dark:bg-white", "dark:text-black");
+            btn.classList.remove("text-ink-muted", "dark:text-ink-darkMuted");
+          } else {
+            btn.classList.remove("bg-black", "text-white", "dark:bg-white", "dark:text-black");
+            btn.classList.add("text-ink-muted", "dark:text-ink-darkMuted");
+          }
+        });
+      }
+
+      savingsBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          updateSavingsCalculator(Number(btn.getAttribute("data-years")) || 2);
+        });
+      });
 
       /* =====================================================================
        * 8. FAQ ACCORDION
@@ -2012,10 +2080,10 @@
         tickEls.forEach(function (tick) {
           const isMatch = tick.getAttribute("data-tick") === sectionId;
           if (isMatch) {
-            tick.classList.add("w-5", "bg-ink-light", "dark:bg-white");
+            tick.classList.add("w-5", "bg-black", "dark:bg-white");
             tick.classList.remove("w-2.5", "bg-neutral-300", "dark:bg-neutral-700");
           } else {
-            tick.classList.remove("w-5", "bg-ink-light", "dark:bg-white");
+            tick.classList.remove("w-5", "bg-black", "dark:bg-white");
             tick.classList.add("w-2.5", "bg-neutral-300", "dark:bg-neutral-700");
           }
         });
@@ -2050,7 +2118,7 @@
       window.addEventListener("scroll", handleStickyVisibility, { passive: true });
       handleStickyVisibility();
 
-      // Bind checkout URLs and initialize canvas on window load
+      // Bind checkout URLs and initialize dot-matrix canvas
       bindCheckoutLinks();
       window.addEventListener("load", function () {
         resizeDotCanvas();
